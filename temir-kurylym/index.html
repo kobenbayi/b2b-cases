@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Темір Құрылым</title>
+<meta name="claude:search" content="Демо-сайт вымышленного завода металлоконструкций в Караганде в строгом корпоративном B2B-стиле: каталог строительных и технологических конструкций, расчёт заказа по тоннажу, производственные возможности, портал поставщиков с открытыми лотами. Включает систему управления закупками для сотрудников: лоты, предложения поставщиков, сравнение цен и выбор победителя. Похож на сайты производителей и закупочные порталы промышленных компаний.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: сдержанный голос производителя, цифры и марки стали вместо эпитетов
+   IDEA: заводская спецификация металлоконструкций и закупочный реестр
+   PICTURE: чертёж стропильной фермы на всю ширину и сводная ведомость мощностей
+   COLOUR and TYPE: белый, светло-серый, графит #2b2f36 и фирменный красный #b5121b; Open Sans
+   LAYOUT: шапка с вкладками направлений, первый экран в две колонки, ленты разделов */
+:root{color-scheme:light;--bg:#fff;--bg2:#f3f4f6;--bg3:#e6e9ed;--line:#d5dae0;--ink:#22262b;--mute:#5b6570;--navy:#b5121b;--navy2:#8f0e15;--gph:#2b2f36;--steel:#5b6b7d;--ok:#1d7a45;--okb:#e4f2e9;--warn:#8a5a00;--warnb:#fbf0d3;--bad:#b3261e;--badb:#fbe6e4}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Open Sans",Arial,sans-serif;overflow-x:clip}
+a{color:var(--navy2)}h1,h2,h3{margin:0;line-height:1.25;font-weight:700}h2{font-size:25px}h3{font-size:17px}
+.w{max-width:1240px;margin:0 auto;padding:0 max(3vw,16px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border:1px solid var(--navy);background:var(--navy);color:#fff;font:600 15px "Open Sans",Arial,sans-serif;border-radius:3px;cursor:pointer;text-decoration:none}.btn:hover{background:var(--navy2)}.btn.o{background:#fff;color:var(--navy)}.btn.o:hover{background:var(--bg2)}.btn.s{min-height:36px;padding:0 12px;font-size:14px}
+:focus-visible{outline:2px solid #2b2f36;outline-offset:2px}
+.sec{padding:clamp(36px,5vw,60px) 0;border-top:1px solid var(--line)}.sec.g{background:var(--bg2)}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:22px}.sh p{margin:6px 0 0;color:var(--mute);max-width:660px}
+table{width:100%;border-collapse:collapse;font-size:14px;background:#fff}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}th{background:var(--bg3);font-weight:600}.n{text-align:right!important;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tw{border:1px solid var(--line);border-radius:3px;overflow-x:auto}
+.st{display:inline-block;padding:2px 8px;border-radius:3px;font-size:13px;font-weight:600;white-space:nowrap}.ok{background:var(--okb);color:var(--ok)}.wa{background:var(--warnb);color:var(--warn)}.bd{background:var(--badb);color:var(--bad)}.nv{background:#e7e9ec;color:var(--gph)}.gr{background:var(--bg3);color:var(--mute)}
+label{display:block;font-size:14px;font-weight:600;margin-bottom:4px}input,select,textarea{width:100%;font:16px "Open Sans",Arial,sans-serif;color:var(--ink);background:#fff;border:1px solid #b6bec7;border-radius:3px;padding:9px 12px;min-height:44px}
+.demo{font-size:13px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:900px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 12px;padding-inline-start:9em;text-align:start!important}.stack td::before{content:attr(data-l);float:inline-start;width:8.5em;margin-inline-start:-9em;color:var(--mute);white-space:normal}.stack td:empty{display:none}}
+.btn,.tw,input,select,textarea,.st,.cbx,.pane,.lots,.cn div,.dir{border-radius:0!important}
+.sec>.w{display:grid;grid-template-columns:280px minmax(0,1fr);gap:40px;align-items:start}.sec>.w>.sh{position:sticky;top:140px;margin:0;display:block}.sec>.w>.sh h2{border-top:4px solid var(--navy);padding-top:14px}.sec>.w>.sh .btn{margin-top:16px}.sec>.w>:not(.sh){grid-column:2}
+@media(max-width:1180px){.sec>.w{display:block}.sec>.w>.sh{position:static;margin-bottom:20px}}
+@media(max-width:600px){th{white-space:normal}.spec th,.spec .n{white-space:normal}.calc .cbx .r{grid-template-columns:1fr}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.hd{position:sticky;top:0;z-index:20;background:var(--gph);color:#fff}.hd .logo{color:#fff}.hd .logo small{color:#aeb4bb}.hd .ct a{color:#fff}.hd .ct span{color:#aeb4bb}
+.r1{display:flex;align-items:center;gap:20px;min-height:70px}.logo{display:flex;gap:12px;align-items:center;text-decoration:none;color:var(--ink)}.logo b{display:block;font-size:17px;letter-spacing:.02em;line-height:1.1}.logo small{display:block;font-size:12px;color:var(--mute)}
+.ct{margin-left:auto;text-align:right;font-size:14px;line-height:1.35}.ct a{color:var(--ink);text-decoration:none;font-weight:700;font-size:16px}.ct span{display:block;color:var(--mute);font-size:12px}
+.r2{background:#fff;border-bottom:1px solid var(--line)}.r2 .w{display:flex;gap:0;flex-wrap:wrap}.r2 a{color:var(--ink);text-decoration:none;font-size:15px;font-weight:600;padding:13px 14px;white-space:nowrap}.r2 a:hover{color:var(--navy);box-shadow:inset 0 -3px var(--navy)}.mb{display:none;margin-left:12px;background:none;border:1px solid #ffffff55;color:#fff;font:600 14px "Open Sans",Arial,sans-serif;min-height:44px;padding:0 14px;cursor:pointer}.r2 .lk{margin-left:auto;background:var(--navy);color:#fff}
+@media(max-width:900px){.mb{display:block}.r2{display:none}.r2.open{display:block}.r2 .w{flex-direction:column;padding:6px 0}.r2 a{padding:12px max(3vw,16px);border-bottom:1px solid var(--line)}.r2 .lk{margin:0}.hd{position:static}}
+@media(max-width:700px){.ct,.r1 .btn{display:none}.logo small{display:none}.mb{margin-left:auto}}
+</style>
+<div id="site">
+<header class="hd">
+ <div class="w r1"><a class="logo" href="#top"><svg width="42" height="42" viewBox="0 0 42 42" aria-hidden="true"><rect width="42" height="42" fill="#b5121b"/><path d="M7 31 21 11l14 20M12 24h18M21 11v20" stroke="#fff" stroke-width="3" fill="none"/></svg><span><b>ТЕМІР ҚҰРЫЛЫМ</b><small>Завод металлоконструкций · Караганда</small></span></a>
+  <div class="ct"><a href="tel:+77212400500">+7 (7212) 40-05-00</a><span>Отдел продаж, Пн–Пт 8:00–17:00</span></div><a class="btn" href="#calc">Рассчитать заказ</a><button class="mb" id="mb" type="button" aria-expanded="false" aria-controls="r2">Меню</button></div>
+ <nav class="r2" id="r2" aria-label="Разделы"><div class="w"><a href="#dir">Направления</a><a href="#cat">Каталог</a><a href="#cap">Возможности</a><a href="#calc">Расчёт заказа</a><a href="#supp">Поставщикам</a><a href="#docs">Документы</a><a href="#cont">Контакты</a><a class="lk" href="#portal">Закупки · вход</a></div></nav>
+</header>
+
+<style>
+.hero{padding:clamp(30px,4.5vw,60px) 0 0;background:var(--gph);color:#fff;border-top:4px solid var(--navy)}.hero h1{color:#fff}.hero p{color:#c9ced4!important}.hero .demo{color:#9aa1a9!important}.hero .btn.o{background:transparent;color:#fff;border-color:#ffffff88}.hero .btn.o:hover{background:#ffffff14}.hero .tw{border-color:#444b54}.hero table{background:#33383f;color:#fff}.hero th{background:#3a4048;color:#c9ced4;border-color:#444b54}.hero td{border-color:#444b54}.hero .spec caption{color:#fff;padding-left:2px}.hero .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
+.hero h1{font-size:clamp(25px,3vw,34px);text-wrap:balance}.hero p{color:var(--mute);margin:14px 0 22px}.hero .bt{display:flex;gap:10px;flex-wrap:wrap}
+.spec caption{caption-side:top;text-align:left;font-weight:700;padding:0 0 8px;font-size:15px}
+.truss{background:var(--gph);border-bottom:1px solid var(--line)}.truss p{color:#9aa1a9!important}.truss svg{display:block;width:100%;height:auto;max-height:220px}
+.truss .w{position:relative}.truss p{position:absolute;right:max(3vw,16px);bottom:8px;margin:0;font-size:12px;color:var(--mute)}
+@media(max-width:900px){.hero .w{grid-template-columns:1fr}}@media(max-width:600px){.spec th,.spec .n{white-space:normal}.spec th{width:50%}}
+</style>
+<section class="hero" id="top"><div class="w">
+ <div><h1>Строительные и технологические металлоконструкции для горнодобывающей и энергетической отрасли</h1>
+ <p>Изготавливаем каркасы зданий, эстакады, бункеры и резервуары по чертежам КМ и КМД. Собственное конструкторское бюро, контроль сварных швов ультразвуком, доставка по Казахстану своим транспортом.</p>
+ <div class="bt"><a class="btn" href="#calc">Рассчитать стоимость</a><a class="btn o" href="#cat">Каталог конструкций</a></div>
+ <p class="demo" style="margin-top:18px">Демонстрационный проект: компания, цифры и контакты вымышлены.</p></div>
+ <div class="tw"><table class="spec"><caption>Производственная программа 2026</caption><tbody>
+  <tr><th>Мощность завода</th><td class="n">24 000 т/год</td></tr>
+  <tr><th>Площадь цехов</th><td class="n">31 500 м²</td></tr>
+  <tr><th>Грузоподъёмность кранов</th><td class="n">до 50 т</td></tr>
+  <tr><th>Макс. длина элемента</th><td class="n">24 м</td></tr>
+  <tr><th>Антикоррозионная защита</th><td class="n">горячее цинкование, ЛКМ</td></tr>
+  <tr><th>Сертификация</th><td class="n">ISO 3834-2, СТ-KZ</td></tr>
+  <tr><th>Работаем с 2004 года</th><td class="n">2 100+ объектов</td></tr>
+ </tbody></table></div>
+</div></section>
+<div class="truss"><div class="w"><svg viewBox="0 0 1200 200" role="img" aria-label="Чертёж стропильной фермы пролётом 24 метра">
+ <g fill="none" stroke="#c9ced4" stroke-width="3"><path d="M40 160 L600 40 L1160 160 Z" stroke="#e0242e"/>
+ <path d="M40 160 L1160 160"/><g stroke-width="2">
+ <path d="M133 160 L133 140 M227 160 L227 120 M320 160 L320 100 M413 160 L413 80 M507 160 L507 60 M600 160 L600 40 M693 160 L693 60 M787 160 L787 80 M880 160 L880 100 M973 160 L973 120 M1067 160 L1067 140"/>
+ <path d="M133 140 L227 160 L320 100 L413 160 L507 60 L600 160 L693 60 L787 160 L880 100 L973 160 L1067 140"/></g></g>
+ <g fill="#9aa1a9" font-family="Open Sans,Arial,sans-serif" font-size="14"><path d="M40 185 H1160 M40 178 V192 M1160 178 V192" stroke="#9aa1a9"/><text x="600" y="181" text-anchor="middle" fill="#c9ced4" style="paint-order:stroke" stroke="#2b2f36" stroke-width="6">24 000</text></g>
+</svg><p>Ферма ФС-24, серия 1.460.3-14</p></div></div>
+
+<style>
+.dir{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border:1px solid var(--line)}.dir a{display:block;padding:20px;border-right:1px solid var(--line);text-decoration:none;color:var(--ink)}.dir a:last-child{border-right:0}.dir a:hover{background:var(--bg2)}.dir b{display:block;margin-bottom:6px}.dir span{font-size:14px;color:var(--mute)}.dir i{display:block;font-style:normal;font-size:13px;color:var(--navy);margin-top:10px;font-weight:600}
+@media(max-width:900px){.dir{grid-template-columns:1fr 1fr}.dir a:nth-child(2){border-right:0}.dir a:nth-child(-n+2){border-bottom:1px solid var(--line)}}@media(max-width:560px){.dir{grid-template-columns:1fr}.dir a{border-right:0;border-bottom:1px solid var(--line)}}
+</style>
+<section class="sec" id="dir"><div class="w">
+ <div class="sh"><div><h2>Направления</h2><p>Четыре производственных направления, у каждого свой участок и технолог.</p></div></div>
+ <div class="dir">
+  <a href="#cat" data-g="Каркасы"><b>Каркасы зданий</b><span>Колонны, фермы, балки, связи для промышленных и складских зданий</span><i>38% выпуска →</i></a>
+  <a href="#cat" data-g="Эстакады"><b>Эстакады и галереи</b><span>Конвейерные галереи, трубопроводные эстакады, площадки обслуживания</span><i>24% выпуска →</i></a>
+  <a href="#cat" data-g="Ёмкости"><b>Резервуары и бункеры</b><span>РВС до 5 000 м³, бункеры, силосы, газоходы</span><i>21% выпуска →</i></a>
+  <a href="#cat" data-g="Опоры"><b>Опоры ЛЭП и мачты</b><span>Решётчатые опоры 35–220 кВ, прожекторные мачты, порталы ОРУ</span><i>17% выпуска →</i></a>
+ </div>
+</div></section>
+
+<style>.cf{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}.cf button{min-height:40px;padding:0 14px;border:1px solid var(--line);background:#fff;border-radius:3px;font:600 14px "Open Sans",Arial,sans-serif;color:var(--ink);cursor:pointer}.cf button[aria-pressed=true]{background:var(--gph);border-color:var(--gph);color:#fff}</style>
+<section class="sec g" id="cat"><div class="w">
+ <div class="sh"><div><h2>Каталог конструкций</h2><p>Типовые изделия по сериям и изготовление по чертежам заказчика. Цена за тонну без НДС, с грунтовкой ГФ-021, франко-склад завода.</p></div></div>
+ <div class="cf" id="cf" role="group" aria-label="Фильтр по направлению"></div>
+ <div class="tw"><table class="stack" id="ctab"><thead><tr><th>Изделие</th><th>Серия / основание</th><th>Сталь</th><th class="n">Масса ед., т</th><th class="n">Цена, ₸/т</th><th class="n">Срок, дней</th></tr></thead><tbody></tbody></table></div>
+</div></section>
+
+<section class="sec" id="cap"><div class="w">
+ <div class="sh"><div><h2>Производственные возможности</h2><p>Применяемые марки стали и предельные параметры обработки.</p></div></div>
+ <div class="tw"><table class="stack"><thead><tr><th>Операция</th><th>Оборудование</th><th>Параметры</th><th class="n">Мощность, т/мес</th></tr></thead><tbody>
+  <tr><td>Резка листа</td><td>Плазменная и газовая резка с ЧПУ</td><td>Лист до 120 мм, 3×12 м</td><td class="n">1 600</td></tr>
+  <tr><td>Резка и сверление профиля</td><td>Линия Ficep, Италия</td><td>Балка до 1 000 мм, длина до 18 м</td><td class="n">1 400</td></tr>
+  <tr><td>Сборка и сварка</td><td>Автоматы под флюсом, полуавтоматы</td><td>Сварные балки высотой до 1 800 мм</td><td class="n">2 000</td></tr>
+  <tr><td>Контроль качества</td><td>УЗК, ВИК, капиллярный контроль</td><td>Сварщики аттестованы по ISO 9606-1</td><td class="n">—</td></tr>
+  <tr><td>Окраска</td><td>Камеры безвоздушного нанесения</td><td>Системы до 240 мкм, по ISO 12944</td><td class="n">2 200</td></tr>
+  <tr><td>Цинкование</td><td>Партнёрский завод, Темиртау</td><td>Ванна 13×1,8×3 м</td><td class="n">800</td></tr>
+ </tbody></table></div>
+ <p class="demo" style="margin-top:10px">Марки стали: С245, С255, С345, 09Г2С, 10ХСНД. Металл поставляют АО «Qarmet» и складские дилеры, с сертификатами качества.</p>
+</div></section>
+
+<style>
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}.cbx{background:#fff;border:1px solid var(--line);border-radius:3px;padding:22px;display:grid;gap:14px}.cbx .r{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.res dl{display:grid;grid-template-columns:1fr auto;margin:0;font-size:15px}.res dt,.res dd{padding:9px 0;border-bottom:1px solid var(--line);margin:0}.res dd{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.res .tot dt,.res .tot dd{font-weight:700;font-size:18px;border-bottom:0;color:var(--gph)}
+@media(max-width:900px){.calc{grid-template-columns:1fr}}
+</style>
+<section class="sec g" id="calc"><div class="w">
+ <div class="sh"><div><h2>Предварительный расчёт заказа</h2><p>Ориентировочная стоимость по тоннажу. Точная цена после анализа чертежей КМ, обычно за 2 рабочих дня.</p></div></div>
+ <div class="calc">
+  <div class="cbx">
+   <div><label for="k-type">Тип конструкций</label><select id="k-type"></select></div>
+   <div class="r"><div><label for="k-t">Масса, т</label><input id="k-t" type="number" min="1" max="5000" value="120" inputmode="decimal"></div><div><label for="k-st">Сталь</label><select id="k-st"><option value="0">С245 / С255</option><option value="0.07">С345 / 09Г2С</option><option value="0.18">10ХСНД</option></select></div></div>
+   <div class="r"><div><label for="k-cov">Защита</label><select id="k-cov"><option value="0">Грунт ГФ-021</option><option value="42000">Система ЛКМ 160 мкм</option><option value="118000">Горячее цинкование</option></select></div><div><label for="k-dst">Доставка</label><select id="k-dst"><option value="0">Самовывоз</option><option value="9500">Караганда и область</option><option value="21000">Астана</option><option value="34000">Алматы</option><option value="38000">Атырау</option></select></div></div>
+   <div><label for="k-mnt"><input id="k-mnt" type="checkbox" style="width:18px;height:18px;min-height:0;vertical-align:-3px;margin-right:8px">Нужна разработка чертежей КМД</label></div>
+  </div>
+  <div class="cbx res" aria-live="polite"><h3>Расчёт</h3><dl id="k-out"></dl><a class="btn" href="#cont">Отправить чертежи на точный расчёт</a><p class="demo" style="margin:0">Цены условные, для демонстрации. НДС 12% не включён.</p></div>
+ </div>
+</div></section>
+
+<section class="sec" id="supp"><div class="w">
+ <div class="sh"><div><h2>Поставщикам</h2><p>Открытые лоты завода. Предложения принимаем только через портал закупок после аккредитации: 3–5 рабочих дней.</p></div><a class="btn o" href="#portal">Войти в портал закупок</a></div>
+ <div class="tw"><table class="stack"><thead><tr><th>Лот</th><th>Предмет</th><th class="n">Объём</th><th>Окончание приёма</th><th>Статус</th></tr></thead><tbody id="slots"></tbody></table></div>
+</div></section>
+
+<section class="sec g" id="docs"><div class="w">
+ <div class="sh"><div><h2>Документы</h2></div></div>
+ <div class="tw"><table class="stack"><thead><tr><th>Документ</th><th>Номер</th><th>Действует до</th></tr></thead><tbody>
+  <tr><td>Сертификат ISO 3834-2 (требования к качеству сварки)</td><td>TIC 15 100 3834 1121</td><td>18.04.2028</td></tr>
+  <tr><td>Сертификат СТ РК ISO 9001-2016</td><td>KZ.7300056.07.03.00912</td><td>02.09.2027</td></tr>
+  <tr><td>Государственная лицензия на проектную деятельность, I категория</td><td>17018755</td><td>бессрочно</td></tr>
+  <tr><td>Сертификат происхождения СТ-KZ на металлоконструкции</td><td>KZ 2 09 05 01734</td><td>30.06.2027</td></tr>
+ </tbody></table></div>
+</div></section>
+
+<style>.cn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.cn div{border:1px solid var(--line);border-radius:3px;padding:18px}.cn b{display:block;margin-bottom:6px}.cn p{margin:0;font-size:14px;color:var(--mute)}@media(max-width:800px){.cn{grid-template-columns:1fr}}</style>
+<section class="sec" id="cont"><div class="w">
+ <div class="sh"><div><h2>Контакты</h2><p>100009, г. Караганда, Учётный квартал 018, промплощадка № 7. Отгрузка Пн–Сб с 8:00 до 20:00.</p></div></div>
+ <div class="cn"><div><b>Отдел продаж</b><p>+7 (7212) 40-05-00<br>sales@temir-kurylym.kz</p></div><div><b>Конструкторское бюро</b><p>+7 (7212) 40-05-12<br>kb@temir-kurylym.kz</p></div><div><b>Служба закупок</b><p>+7 (7212) 40-05-30<br>zakup@temir-kurylym.kz</p></div></div>
+</div></section>
+<footer style="background:#2b2f36;color:#c6d2e0;font-size:14px;padding:28px 0"><div class="w">ТОО «Темір Құрылым», БИН 040 340 015 678. © 2004–2026. Демонстрационный проект, данные вымышлены.</div></footer>
+</div>
+
+<style>
+#portal{display:none;background:var(--bg2);min-height:100vh}
+.pb{background:#fff;border-bottom:1px solid var(--line)}.pb .w{display:flex;gap:16px;align-items:center;min-height:58px;flex-wrap:wrap}.pb b{color:var(--gph)}.pb .sp{flex:1}
+.pl{display:grid;grid-template-columns:300px minmax(0,1fr);gap:16px;padding:20px 0 40px}
+.lots{background:#fff;border:1px solid var(--line);border-radius:3px;align-self:start}.lots h3{padding:14px 16px;border-bottom:1px solid var(--line);font-size:15px}
+.lots button{display:block;width:100%;text-align:left;background:#fff;border:0;border-bottom:1px solid var(--line);padding:12px 16px;font:14px "Open Sans",Arial,sans-serif;color:var(--ink);cursor:pointer}.lots button:hover{background:var(--bg2)}.lots button[aria-current=true]{background:#f8e7e8;box-shadow:inset 3px 0 var(--navy)}.lots button b{display:block}.lots button span{color:var(--mute);font-size:13px}
+.pane{background:#fff;border:1px solid var(--line);border-radius:3px;padding:20px}.pane dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:14px 0 18px}.pane dt{font-size:13px;color:var(--mute)}.pane dd{margin:2px 0 0;font-weight:600}
+tr.best td{background:#eef7f1}.pane .act{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+@media(max-width:1180px){.pl{grid-template-columns:1fr}}@media(max-width:900px){.pane dl{grid-template-columns:1fr 1fr}}
+</style>
+<div id="portal">
+ <div class="pb"><div class="w"><b>Портал закупок · Темір Құрылым</b><span class="sp"></span><span class="demo">Б. Нурланов, служба закупок</span><a href="#top">На сайт</a></div></div>
+ <div class="w"><p class="demo" style="margin:14px 0 0">Тестовые данные. Выбор победителя сохраняется только в этом браузере.</p>
+ <div class="pl"><nav class="lots" aria-label="Лоты"><h3>Лоты</h3><div id="lotlist"></div></nav><section class="pane" id="pane" aria-live="polite"></section></div></div>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s);const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const fmt=n=>new Intl.NumberFormat('ru-RU').format(Math.round(n));
+const C=[['Каркасы','Колонна К-1 сварная двутавровая','по КМ заказчика','С345',2.4,612000,25],['Каркасы','Ферма стропильная ФС-24','1.460.3-14','С255',3.1,598000,25],['Каркасы','Балка подкрановая БК-12','1.426.2-7','09Г2С',4.6,640000,30],['Каркасы','Прогоны, связи, фахверк','по КМ заказчика','С245',0.3,575000,20],['Эстакады','Галерея конвейерная пролётом 24 м','по КМ заказчика','С345',18.5,668000,40],['Эстакады','Эстакада трубопроводная','по КМ заказчика','С255',6.2,624000,35],['Эстакады','Площадки и лестницы обслуживания','1.450.3-7','С245',0.8,690000,20],['Ёмкости','Резервуар РВС-2000','ГОСТ 31385-2016','09Г2С',62,735000,60],['Ёмкости','Бункер приёмный 40 м³','по КМ заказчика','С345',9.4,702000,35],['Опоры','Опора ЛЭП П110-3','3.407.1-143','С345',5.1,655000,30],['Опоры','Мачта прожекторная ПМС-24','по проекту','С255',2.2,681000,25]];
+const G=['Все','Каркасы','Эстакады','Ёмкости','Опоры'];let g='Все';
+$('#cf').innerHTML=G.map(x=>`<button type="button" aria-pressed="${x===g}">${x}</button>`).join('');
+function rc(){$('#ctab tbody').innerHTML=C.filter(c=>g==='Все'||c[0]===g).map(c=>`<tr><td><b>${c[1]}</b></td><td>${c[2]}</td><td>${c[3]}</td><td class="n">${String(c[4]).replace('.',',')}</td><td class="n">${fmt(c[5])}</td><td class="n">${c[6]}</td></tr>`).join('');$('#cf').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.textContent===g)))}
+$('#cf').addEventListener('click',e=>{if(e.target.matches('button')){g=e.target.textContent;rc()}});rc();
+document.querySelectorAll('.dir a').forEach(a=>a.addEventListener('click',()=>{g=a.dataset.g;rc()}));
+const kt=$('#k-type');kt.innerHTML=C.map((c,i)=>`<option value="${i}">${c[1]}</option>`).join('');
+function calc(){const c=C[kt.value],t=Math.max(0,+$('#k-t').value||0),st=+$('#k-st').value,cov=+$('#k-cov').value,dst=+$('#k-dst').value,kmd=$('#k-mnt').checked;
+ const base=c[5]*(1+st)*t,cv=cov*t,dl=dst*t,km=kmd?Math.max(450000,t*18000):0,tot=base+cv+dl+km,trucks=Math.ceil(t/20);
+ $('#k-out').innerHTML=`<dt>Металлоконструкции, ${fmt(t)} т</dt><dd>${fmt(base)} ₸</dd><dt>Антикоррозионная защита</dt><dd>${fmt(cv)} ₸</dd><dt>Доставка, ${trucks} рейс(ов) по 20 т</dt><dd>${fmt(dl)} ₸</dd><dt>Чертежи КМД</dt><dd>${fmt(km)} ₸</dd><div class="tot" style="display:contents"><dt>Итого без НДС</dt><dd>${fmt(tot)} ₸</dd></div><dt>Срок изготовления</dt><dd>${c[6]+Math.ceil(t/400)*5} дней</dd>`}
+['#k-type','#k-t','#k-st','#k-cov','#k-dst','#k-mnt'].forEach(s=>$(s).addEventListener('input',calc));calc();
+const today=new Date();today.setHours(0,0,0,0);const dd=s=>new Date(s+'T00:00:00').toLocaleDateString('ru-RU');
+const L=[{id:'Л-26-0341',su:'Двутавр 40Б1, С345',vol:'86 т',end:'2026-12-16',st:'Приём предложений',c:'wa',bud:52000000,of:[['ТОО «Металл-Сервис Караганда»',48900000,'7 дней','100% по факту'],['ТОО «KSP Steel Trade»',47300000,'14 дней','30% аванс'],['ТОО «Евраз Каспиан Сталь»',50100000,'5 дней','100% по факту']]},
+ {id:'Л-26-0339',su:'Лист 09Г2С 12–20 мм',vol:'140 т',end:'2026-12-12',st:'Приём предложений',c:'wa',bud:79500000,of:[['АО «Qarmet»',74800000,'21 день','50% аванс'],['ТОО «Металл-Сервис Караганда»',77200000,'10 дней','100% по факту']]},
+ {id:'Л-26-0331',su:'Электроды УОНИ 13/55, проволока Св-08Г2С',vol:'9 т',end:'2026-12-03',st:'Оценка',c:'nv',bud:14200000,of:[['ТОО «ЭСАБ Казахстан»',13600000,'5 дней','100% по факту'],['ТОО «Сварка-Центр»',12900000,'10 дней','100% по факту'],['ИП «Ахметов Е.»',11800000,'30 дней','100% аванс']]},
+ {id:'Л-26-0318',su:'Эмаль ПФ-115, грунт ГФ-021',vol:'22 т',end:'2026-11-21',st:'Победитель выбран',c:'ok',bud:18600000,win:1,of:[['ТОО «Kazakhstan Paint»',17900000,'7 дней','100% по факту'],['ТОО «ЛКМ Центр»',16700000,'7 дней','100% по факту']]}];
+const KEY='temir-portal-v1';try{const sv=JSON.parse(localStorage.getItem(KEY));if(sv)Object.entries(sv).forEach(([id,w])=>{const l=L.find(x=>x.id===id);if(l){l.win=w;l.st='Победитель выбран';l.c='ok'}})}catch(e){}
+$('#slots').innerHTML=L.map(l=>`<tr><td>${l.id}</td><td>${esc(l.su)}</td><td class="n">${l.vol}</td><td>${dd(l.end)}</td><td><span class="st ${l.c}">${l.st}</span></td></tr>`).join('');
+let cur=0;
+function rl(){$('#lotlist').innerHTML=L.map((l,i)=>`<button type="button" data-i="${i}" aria-current="${i===cur}"><b>${l.id} · ${esc(l.su)}</b><span>${l.vol} · до ${dd(l.end)} · ${l.of.length} предл.</span></button>`).join('');
+ const l=L[cur],min=Math.min(...l.of.map(o=>o[1]));const days=Math.round((new Date(l.end+'T00:00:00')-today)/864e5);
+ $('#pane').innerHTML=`<span class="st ${l.c}">${l.st}</span><h2 style="font-size:21px;margin-top:8px">${esc(l.su)}</h2><dl><div><dt>Лот</dt><dd>${l.id}</dd></div><div><dt>Объём</dt><dd>${l.vol}</dd></div><div><dt>Бюджет лота</dt><dd>${fmt(l.bud)} ₸</dd></div><div><dt>Приём до</dt><dd>${dd(l.end)}${days>=0&&l.win===undefined?` <span class="st ${days<=3?'bd':'gr'}">${days} дн.</span>`:''}</dd></div></dl>
+ <h3 style="margin-bottom:8px">Сравнение предложений</h3><div class="tw"><table class="stack"><thead><tr><th>Поставщик</th><th class="n">Цена, ₸</th><th class="n">К бюджету</th><th>Срок поставки</th><th>Оплата</th><th></th></tr></thead><tbody>${l.of.map((o,i)=>`<tr class="${o[1]===min?'best':''}"><td>${esc(o[0])}${o[1]===min?' <span class="st ok">мин. цена</span>':''}</td><td class="n">${fmt(o[1])}</td><td class="n">${((o[1]/l.bud-1)*100).toFixed(1).replace('.',',')}%</td><td>${o[2]}</td><td>${o[3]}</td><td>${l.win===i?'<span class="st ok">Победитель</span>':l.win===undefined?`<button class="btn o s" type="button" data-w="${i}">Выбрать</button>`:''}</td></tr>`).join('')}</tbody></table></div>
+ <div class="act">${l.win!==undefined?`<span>Экономия к бюджету: <b>${fmt(l.bud-l.of[l.win][1])} ₸</b></span><button class="btn o s" type="button" id="undo">Отменить выбор</button>`:'<span class="demo">Выберите победителя, чтобы зафиксировать экономию к бюджету лота.</span>'}</div>`}
+const persist=()=>{try{const o={};L.forEach(l=>{if(l.win!==undefined)o[l.id]=l.win});localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}};
+$('#lotlist').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b){cur=+b.dataset.i;rl()}});
+$('#pane').addEventListener('click',e=>{const w=e.target.closest('[data-w]'),l=L[cur];if(w){l.win=+w.dataset.w;l.st='Победитель выбран';l.c='ok';persist();rl()}else if(e.target.id==='undo'){delete l.win;l.st='Оценка';l.c='nv';persist();rl()}});
+$('#mb').addEventListener('click',()=>{const o=$('#r2').classList.toggle('open');$('#mb').setAttribute('aria-expanded',String(o))});$('#r2').addEventListener('click',e=>{if(e.target.closest('a')){$('#r2').classList.remove('open');$('#mb').setAttribute('aria-expanded','false')}});
+function route(){const p=location.hash==='#portal';$('#site').style.display=p?'none':'block';$('#portal').style.display=p?'block':'none';if(p){rl();scrollTo(0,0)}}
+addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>

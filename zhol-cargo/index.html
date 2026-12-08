@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Жол Карго — грузоперевозки по Казахстану</title>
+<style>
+:root{--nv:#16294a;--nv2:#1f3a66;--acc:#1f4b8f;--acc3:#e7eef8;--gr:#f3f5f7;--gr2:#e5e9ee;--line:#d5dbe2;--ink:#2a2e35;--mut:#5d6672;--ok:#2e7d32;--warn:#a86b00;--err:#c62828}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Arial,"Helvetica Neue",Helvetica,sans-serif;color:var(--ink);background:#fff;font-size:15px;line-height:1.5}
+a{color:inherit}button{font:inherit;cursor:pointer}input,select{font:inherit;color:inherit}
+img{display:block;max-width:100%}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+.g2>*,.calc>*,.hero .wrap>*,.trk>*{min-width:0}
+/* header */
+.hd{background:var(--nv);color:#fff;position:sticky;top:0;z-index:30}
+.hd .wrap{display:flex;align-items:center;gap:26px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;white-space:nowrap}
+.logo .mk{width:34px;height:34px;border:2px solid #fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;letter-spacing:.02em}
+.logo b{display:block;font-size:16px;letter-spacing:.04em}
+.logo small{display:block;font-size:11px;opacity:.7}
+.nav{display:flex;gap:2px}
+.nav a{text-decoration:none;padding:8px 12px;font-size:14px;opacity:.88;white-space:nowrap}
+.nav a:hover{opacity:1;background:rgba(255,255,255,.08)}
+.hd .tel{margin-left:auto;text-decoration:none;font-weight:700;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--acc);color:#fff;border:1px solid var(--acc);border-radius:3px;padding:10px 20px;font-weight:700;font-size:14px;text-decoration:none;min-height:44px;white-space:nowrap}
+.btn:hover{background:var(--nv2)}
+.btn.w{background:#fff;color:var(--nv);border-color:#fff}
+.btn.sec{background:#fff;color:var(--acc)}
+.mb{display:none;margin-left:auto;background:none;color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:3px;padding:7px 12px}
+/* hero */
+.hero{border-bottom:1px solid var(--line)}
+.hero .wrap{display:grid;grid-template-columns:1fr 1fr;gap:36px;padding-top:36px;padding-bottom:36px;align-items:center}
+.over{font-size:12px;color:var(--acc);font-weight:700;text-transform:uppercase;letter-spacing:.06em;display:block;margin-bottom:10px}
+h1{font-size:30px;line-height:1.25;margin-bottom:14px}
+.lead{color:var(--mut);font-size:16px;margin-bottom:20px;max-width:520px}
+.facts{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);border-left:1px solid var(--line);margin:22px 0 0}
+.facts div{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 14px;font-size:13px;color:var(--mut)}
+.facts b{display:block;color:var(--ink);font-size:15px}
+.hp{position:relative;border:1px solid var(--line)}
+.hp img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.hp .cap{position:absolute;right:0;bottom:0;background:#fff;padding:8px 12px;font-size:12px;color:var(--mut);border-top:1px solid var(--line);border-left:1px solid var(--line)}
+/* sections */
+section{padding:52px 0;border-bottom:1px solid var(--line)}
+.gray{background:var(--gr)}
+.sh{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:22px;flex-wrap:wrap}
+h2{font-size:24px;line-height:1.3}
+.sh p{color:var(--mut);font-size:14px;max-width:480px}
+/* calc */
+.calc{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);background:#fff}
+.calc .l{padding:22px;border-right:1px solid var(--line)}
+.calc .r{background:var(--gr);display:flex;flex-direction:column}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);margin-bottom:16px}
+.tabs button{border:0;border-right:1px solid var(--line);background:#fff;padding:10px 4px;font-size:13px;color:var(--mut);min-height:42px}
+.tabs button:last-child{border-right:0}
+.tabs button.on{background:var(--nv);color:#fff;font-weight:700}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.f{display:block;font-size:13px;color:var(--mut);margin-bottom:12px}
+.f input,.f select{display:block;width:100%;margin-top:4px;border:1px solid var(--line);border-radius:3px;padding:9px 10px;font-size:15px;background:#fff;min-height:42px}
+.inc{border:1px solid var(--line);background:var(--gr);padding:12px 14px;font-size:13px}.inc ul{margin:6px 0 0 18px;color:var(--mut)}.inc li{padding:2px 0}
+.swap{display:block;margin:-4px 0 12px;border:1px solid var(--line);background:#fff;border-radius:3px;padding:6px 12px;font-size:13px;color:var(--mut)}
+.tp img{width:100%;aspect-ratio:16/9;object-fit:cover;border-bottom:1px solid var(--line)}
+.tp .tt{padding:14px 18px 0}
+.tp .tt b{font-size:17px;display:block}
+.tp .tt small{color:var(--mut);font-size:13px}
+table.sum{width:calc(100% - 36px);margin:10px 18px 0;border-collapse:collapse;font-size:14px}
+.sum td{padding:8px 0;border-bottom:1px solid var(--line)}
+.sum td:last-child{text-align:right;font-weight:700}
+.total{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:auto 18px 0;padding:14px 0;flex-wrap:wrap}
+.total b{font-size:26px;color:var(--nv)}
+.total small{display:block;color:var(--mut);font-size:12px}
+.calc .r .btn{margin:0 18px 18px}
+.ok{display:none;border:1px solid #b9dcbb;background:#eef7ee;color:var(--ok);padding:10px 12px;font-size:14px;margin:0 18px 18px}
+/* services table */
+.tbl{border:1px solid var(--line);background:#fff}
+table.svc{width:100%;border-collapse:collapse;font-size:14px}
+.svc th{background:var(--nv);color:#fff;text-align:left;font-weight:700;padding:11px 14px;font-size:13px}
+.svc td{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+.svc tr:last-child td{border-bottom:0}
+.svc td:first-child{font-weight:700;width:22%}
+.svc td:last-child{white-space:nowrap;font-weight:700;width:16%}
+/* park */
+.park{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.tr{border:1px solid var(--line);background:#fff}
+.tr img{width:100%;aspect-ratio:4/3;object-fit:cover;border-bottom:1px solid var(--line)}
+.tr .tx{padding:12px 14px}
+.tr b{font-size:15px}
+.tr table{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}
+.tr td{padding:5px 0;border-top:1px solid var(--gr2);color:var(--mut)}
+.tr td:last-child{text-align:right;color:var(--ink);font-weight:700}
+/* track */
+.trk{display:grid;grid-template-columns:1fr 1.2fr;border:1px solid var(--line);background:#fff}
+.trk .l{padding:24px;border-right:1px solid var(--line)}
+.trk .l p{color:var(--mut);font-size:14px;margin:6px 0 14px}
+.trk form{display:flex;gap:8px}
+.trk input{flex:1;min-width:0;border:1px solid var(--line);border-radius:3px;padding:10px;min-height:44px}
+.tl{padding:20px 24px}
+.tl .row{display:grid;grid-template-columns:18px 1fr auto;gap:12px;padding:9px 0;border-bottom:1px solid var(--gr2);align-items:start;font-size:14px}
+.tl .row:last-child{border-bottom:0}
+.tl .dot{width:12px;height:12px;border-radius:50%;border:2px solid var(--line);margin-top:3px}
+.tl .done .dot{background:var(--ok);border-color:var(--ok)}
+.tl .now .dot{background:#fff;border-color:var(--acc);box-shadow:inset 0 0 0 3px var(--acc)}
+.tl .wait{color:var(--mut)}
+.tl small{color:var(--mut);font-size:12px;white-space:nowrap}
+.tl .empty{color:var(--mut);font-size:14px}
+/* clients */
+.cli{display:grid;grid-template-columns:repeat(6,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.cli span{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px 10px;text-align:center;font-weight:700;color:#8a94a0;background:#fff;font-size:14px}
+.nums{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);margin-top:20px;background:#fff}
+.nums div{padding:16px;border-right:1px solid var(--line)}
+.nums div:last-child{border-right:0}
+.nums b{display:block;font-size:22px;color:var(--nv)}
+.nums small{color:var(--mut);font-size:13px}
+footer{background:var(--nv);color:#b8c3d3;font-size:13px;padding:28px 0}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer b{color:#fff}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:3px;display:none;z-index:70;font-size:14px;max-width:90vw}
+/* dispatcher */
+#disp{display:none}
+body.dsp #site{display:none}body.dsp #disp{display:block}
+.dbar .wrap{flex-wrap:wrap;height:auto;min-height:60px;padding-top:8px;padding-bottom:8px}
+.dbar .sp{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.dbar .btn{min-height:36px;padding:6px 12px}
+.dk{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);margin:20px 0}
+.dk div{padding:14px 16px;border-right:1px solid var(--line)}
+.dk div:last-child{border-right:0}
+.dk b{font-size:22px;display:block}
+.dk small{color:var(--mut);font-size:12px}
+.fl{display:flex;border:1px solid var(--line);margin-bottom:12px;width:max-content;max-width:100%;flex-wrap:wrap}
+.fl button{border:0;border-right:1px solid var(--line);background:#fff;padding:8px 14px;font-size:13px}
+.fl button:last-child{border-right:0}
+.fl button.on{background:var(--nv);color:#fff}
+table.lt{width:100%;border-collapse:collapse;font-size:14px;border:1px solid var(--line)}
+.lt th{background:var(--gr);text-align:left;font-size:12px;color:var(--mut);padding:9px 12px;border-bottom:1px solid var(--line);font-weight:700}
+.lt td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.st{display:inline-block;border-radius:2px;padding:2px 8px;font-size:12px;font-weight:700;white-space:nowrap}
+.s0{background:#fdf3d9;color:var(--warn)}.s1{background:var(--acc3);color:var(--acc)}.s2{background:var(--acc3);color:var(--nv)}.s3{background:#e3f1e4;color:var(--ok)}
+.lt select{border:1px solid var(--line);border-radius:3px;padding:5px 6px;font-size:13px;max-width:100%;background:#fff}
+.lt .nx{border:1px solid var(--acc);background:#fff;color:var(--acc);border-radius:3px;padding:5px 10px;font-size:13px;white-space:nowrap}
+@media(max-width:1100px){
+ .nav{display:none}.nav.on{display:flex;flex-direction:column;position:absolute;top:64px;left:0;right:0;background:var(--nv);padding:8px 20px 14px}
+ .mb{display:block}.hd .tel,.hd>.wrap>.btn{display:none}
+}
+@media(max-width:960px){
+ .hero .wrap,.calc,.trk{grid-template-columns:1fr}
+ .calc .l,.trk .l{border-right:0;border-bottom:1px solid var(--line)}
+ .park{grid-template-columns:repeat(2,1fr)}
+ .cli{grid-template-columns:repeat(3,1fr)}
+ table.lt,.lt thead,.lt tbody,.lt tr,.lt td,table.svc,.svc tbody,.svc tr,.svc td{display:block}
+ .lt thead,.svc thead{display:none}
+ .lt tr{border-bottom:1px solid var(--line);padding:8px 12px}.lt td{border:0;padding:4px 0;display:flex;justify-content:space-between;gap:12px;text-align:right}
+ .lt td:before{content:attr(data-l);color:var(--mut);font-size:12px;text-align:left;flex:0 0 auto}
+ .lt td>*{max-width:64%}
+ .svc tr{border-bottom:1px solid var(--line);padding:12px 14px}.svc td{border:0;padding:2px 0;width:auto!important;white-space:normal!important}
+ .svc td:last-child{color:var(--nv)}
+}
+@media(max-width:640px){
+ h1{font-size:24px}h2{font-size:21px}section{padding:38px 0}
+ .park,.g2,.facts{grid-template-columns:1fr}
+ .nums,.dk{grid-template-columns:repeat(2,1fr)}.nums div:nth-child(2),.dk div:nth-child(2){border-right:0}.nums div:nth-child(-n+2),.dk div:nth-child(-n+2){border-bottom:1px solid var(--line)}
+ .cli{grid-template-columns:repeat(2,1fr)}
+ .calc .l,.trk .l{padding:16px}.tl{padding:14px 16px}
+ .tabs button{font-size:12px}
+ .wrap{padding:0 14px}
+ .dbar .logo small{display:none}
+}
+</style>
+</head>
+<body>
+<div id="site">
+<header class="hd"><div class="wrap">
+ <a class="logo" href="#"><span class="mk">ЖК</span><span><b>ЖОЛ КАРГО</b><small>грузоперевозки с 2015 года</small></span></a>
+ <nav class="nav" id="nav"><a href="#calc">Расчёт</a><a href="#svc">Услуги и тарифы</a><a href="#park">Автопарк</a><a href="#track">Отслеживание</a><a href="#" onclick="go('disp');return false">Диспетчерская</a></nav>
+ <a class="tel" href="tel:+77212500500">+7 721 250 05 00</a>
+ <a class="btn w" href="#calc">Рассчитать</a>
+ <button class="mb" onclick="document.getElementById('nav').classList.toggle('on')">Меню</button>
+</div></header>
+
+<div class="hero"><div class="wrap">
+ <div>
+  <span class="over">Грузоперевозки по Казахстану и СНГ</span>
+  <h1>Перевозка грузов от 1,5 до 20 тонн собственным автопарком</h1>
+  <p class="lead">Работаем с производственными предприятиями, строительными компаниями и торговыми сетями. Договор, страхование груза, закрывающие документы с НДС.</p>
+  <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="#calc">Рассчитать перевозку</a><a class="btn sec" href="#track">Отследить груз</a></div>
+  <div class="facts"><div><b>38 машин</b>собственный автопарк</div><div><b>96% рейсов</b>доставлено в срок</div><div><b>GPS-контроль</b>на каждой машине</div><div><b>24/7</b>работа диспетчерской</div></div>
+ </div>
+ <div class="hp"><img src="img/cg_hero.jpg" alt="Грузовик на трассе"><div class="cap">Рейс Караганда — Алматы</div></div>
+</div></div>
+
+<section id="calc" class="gray"><div class="wrap">
+ <div class="sh"><h2>Расчёт стоимости перевозки</h2><p>Транспорт подбирается автоматически по весу и объёму груза. Цена ориентировочная, окончательная фиксируется в заявке.</p></div>
+ <div class="calc">
+  <div class="l">
+   <div class="tabs" id="tabs"><button class="on" data-t="ftl">Отдельная машина</button><button data-t="ltl">Догруз</button><button data-t="city">По городу</button></div>
+   <div id="route"><div class="g2"><label class="f">Пункт погрузки<select id="from"></select></label><label class="f">Пункт выгрузки<select id="to"></select></label></div>
+   <button type="button" class="swap" onclick="sw()">Поменять направление</button></div>
+   <div class="g2"><label class="f">Вес груза, кг<input id="kg" type="number" min="50" step="50" value="4200" inputmode="numeric"></label><label class="f">Объём, м³<input id="m3" type="number" min="0.5" step="0.5" value="18" inputmode="decimal"></label></div>
+   <label class="f">Тип груза<select id="cg"><option value="1">Строительные материалы, оборудование</option><option value="1.12">Продукты, требуется терморежим</option><option value="1.25">Негабаритный груз</option><option value="1">Мебель, переезд</option></select></label>
+   <label class="f">Дата погрузки<input id="dt" type="date"></label>
+   <label class="f">Контактный телефон<input id="ph" inputmode="tel" placeholder="+7 7__ ___ __ __"></label>
+   <div class="inc"><b>В стоимость входит</b><ul><li>Подача машины и 2 часа на погрузку и выгрузку</li><li>Страхование груза до 10 млн ₸</li><li>Договор, счёт, ЭСФ и акт с НДС</li><li>GPS-отслеживание и SMS о статусе рейса</li></ul></div>
+  </div>
+  <div class="r tp">
+   <img id="timg" src="img/cg_5t.jpg" alt="">
+   <div class="tt"><b id="tname"></b><small id="tdesc"></small></div>
+   <table class="sum" id="sum"></table>
+   <div class="total"><div><small>Стоимость с НДС</small><b id="price"></b></div><small id="note"></small></div>
+   <button class="btn" onclick="order()">Оформить заявку</button>
+   <div class="ok" id="ok1"></div>
+  </div>
+ </div>
+</div></section>
+
+<section id="svc"><div class="wrap">
+ <div class="sh"><h2>Услуги и тарифы</h2><p>Для постоянных клиентов закрепляем машину и водителя, отсрочка платежа до 30 дней.</p></div>
+ <div class="tbl"><table class="svc"><thead><tr><th>Услуга</th><th>Условия</th><th>Тариф</th></tr></thead><tbody>
+  <tr><td>Междугородние перевозки</td><td>Караганда, Астана, Алматы, Павлодар, Шымкент и ещё 40 городов. Отдельная машина под ваш груз.</td><td>от 210 ₸/км</td></tr>
+  <tr><td>Сборные грузы (догруз)</td><td>Отправки по понедельникам, средам и пятницам. Оплата за занятые паллетоместа.</td><td>от 9 000 ₸/палл.</td></tr>
+  <tr><td>Перевозки по городу</td><td>Газели и 5-тонные машины с грузчиками, подача в течение 60 минут.</td><td>от 7 500 ₸/час</td></tr>
+  <tr><td>Негабаритные грузы</td><td>Тралы до 40 т, согласование маршрута, сопровождение.</td><td>по запросу</td></tr>
+  <tr><td>Ответственное хранение</td><td>Склад класса B в Караганде, 2 400 м², погрузочная техника.</td><td>от 1 200 ₸/палл. в сутки</td></tr>
+ </tbody></table></div>
+</div></section>
+
+<section id="park" class="gray"><div class="wrap">
+ <div class="sh"><h2>Автопарк</h2><p>Все машины оснащены GPS-трекерами, проходят техосмотр каждые 10 000 км. Водители со стажем от 5 лет.</p></div>
+ <div class="park" id="parkg"></div>
+</div></section>
+
+<section id="track"><div class="wrap">
+ <div class="sh"><h2>Отслеживание груза</h2></div>
+ <div class="trk">
+  <div class="l"><b>Номер заявки</b><p>Указан в договоре и SMS-уведомлении. Для проверки введите ЖК-2418.</p>
+   <form onsubmit="trackIt();return false"><input id="tn" placeholder="ЖК-2418"><button class="btn">Найти</button></form></div>
+  <div class="tl" id="tl"><div class="empty">Введите номер заявки, чтобы увидеть маршрут и статус.</div></div>
+ </div>
+</div></section>
+
+<section class="gray"><div class="wrap">
+ <div class="sh"><h2>Клиенты</h2><p>Работаем по договорам с производственными и торговыми компаниями.</p></div>
+ <div class="cli"><span>KARMET</span><span>QAZ STEEL</span><span>Magnum</span><span>ERG</span><span>Shell KZ</span><span>BI Group</span></div>
+ <div class="nums"><div><b>11 лет</b><small>на рынке</small></div><div><b>2 800</b><small>рейсов в год</small></div><div><b>45</b><small>городов доставки</small></div><div><b>0</b><small>утерянных грузов</small></div></div>
+</div></section>
+
+<footer><div class="wrap"><div><b>ТОО «Жол Карго»</b><br>г. Караганда, Северная промзона, 7</div><div>+7 721 250 05 00<br>disp@zholcargo.kz</div><div>Демо-проект, компания и клиенты вымышленные.<br>Фото: Unsplash</div></div></footer>
+</div>
+
+<div id="disp">
+ <header class="hd dbar"><div class="wrap"><a class="logo" href="#" onclick="go('');return false"><span class="mk">ЖК</span><span><b>ЖОЛ КАРГО</b><small>диспетчерская</small></span></a><div class="sp"><button class="btn" style="background:transparent;border-color:rgba(255,255,255,.5)" onclick="resetD()">Сбросить демо</button><button class="btn w" onclick="go('')">На сайт</button></div></div></header>
+ <div class="wrap" style="padding-bottom:40px">
+  <div class="dk"><div><b id="d1">0</b><small>новые заявки</small></div><div><b id="d2">0</b><small>машин в пути</small></div><div><b id="d3">0</b><small>свободных машин</small></div><div><b id="d4">0 ₸</b><small>сумма в работе</small></div></div>
+  <div class="fl" id="fl"></div>
+  <table class="lt"><thead><tr><th>№</th><th>Маршрут</th><th>Груз</th><th>Клиент</th><th>Машина</th><th>Сумма</th><th>Статус</th><th></th></tr></thead><tbody id="tb"></tbody></table>
+ </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const $=i=>document.getElementById(i);
+const fmt=n=>Math.round(n).toLocaleString('ru-RU').replace(/ |,/g,' ')+' ₸';
+const C={'Караганда':[49.80,73.10],'Астана':[51.17,71.45],'Алматы':[43.24,76.89],'Шымкент':[42.32,69.59],'Павлодар':[52.29,76.95],'Актобе':[50.28,57.17],'Костанай':[53.21,63.62],'Усть-Каменогорск':[49.95,82.61],'Атырау':[47.09,51.92],'Темиртау':[50.06,72.96],'Балхаш':[46.85,74.98],'Жезказган':[47.80,67.71]};
+const TR=[{n:'Фургон 1,5 т',t:1.5,v:12,r:150,img:'cg_van',cnt:8,d:'Mercedes Sprinter, Ford Transit'},{n:'Грузовик 5 т',t:5,v:30,r:210,img:'cg_5t',cnt:14,d:'Isuzu NQR, изотермический фургон'},{n:'Грузовик 10 т',t:10,v:50,r:290,img:'cg_10t',cnt:9,d:'MAN TGL, фургон с гидробортом'},{n:'Тягач с полуприцепом 20 т',t:20,v:86,r:380,img:'cg_20t',cnt:7,d:'Mercedes Actros, тент 13,6 м'}];
+['from','to'].forEach((s,i)=>{$(s).innerHTML=Object.keys(C).map(c=>`<option>${c}</option>`).join('');$(s).value=i?'Астана':'Караганда'});
+const td=new Date(Date.now()+86400000);$('dt').value=td.toISOString().slice(0,10);
+let mode='ftl';
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#tabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');mode=b.dataset.t;$('route').style.display=mode=='city'?'none':'';calc()});
+function dist(a,b){const[x1,y1]=C[a],[x2,y2]=C[b];const d=Math.PI/180;const h=Math.sin((x2-x1)*d/2)**2+Math.cos(x1*d)*Math.cos(x2*d)*Math.sin((y2-y1)*d/2)**2;return Math.round(2*6371*Math.asin(Math.sqrt(h))*1.22)}
+const pick=(kg,m3)=>TR.find(t=>t.t*1000>=kg&&t.v>=m3)||TR[3];
+let last={};
+function calc(){const kg=+$('kg').value||0,m3=+$('m3').value||0,k=+$('cg').value;let t=pick(kg,m3),km,p,rows=[],note='';
+ if(mode=='city'){t=kg>1500||m3>12?TR[1]:TR[0];const hrs=3,rate=t===TR[0]?7500:11000;km=25;p=rate*hrs*k;rows=[['Транспорт',t.n],['Минимальный заказ',hrs+' часа × '+fmt(rate)],['Подача','в течение 60 минут']];note='Караганда и Темиртау'}
+ else{const a=$('from').value,b=$('to').value;km=a==b?0:dist(a,b);const days=Math.max(1,Math.ceil(km/650));
+  if(mode=='ltl'){const pal=Math.max(1,Math.ceil(Math.max(kg/600,m3/1.6)));p=pal*Math.max(9000,km*28)*k;t=TR[2];rows=[['Маршрут',a+' — '+b],['Расстояние',km+' км'],['Паллетомест',pal],['Отправка','Пн, Ср, Пт']];note='Сборная машина'}
+  else{p=Math.max(35000,km*t.r*k+15000);rows=[['Маршрут',a+' — '+b],['Расстояние',km+' км'],['Срок в пути',km?days+(days==1?' день':days<5?' дня':' дней'):'—'],['Тариф',t.r+' ₸/км']]}}
+ $('timg').src='img/'+t.img+'.jpg';$('timg').alt=t.n;$('tname').textContent=mode=='ltl'?'Догруз в сборной машине':t.n;$('tdesc').textContent=mode=='ltl'?'Груз едет вместе с грузами других клиентов':'До '+t.t+' т и '+t.v+' м³. '+t.d;
+ $('sum').innerHTML=rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('');$('price').textContent=fmt(p);$('note').textContent=note;
+ last={km,p,t:t.n,from:mode=='city'?'Караганда':$('from').value,to:mode=='city'?'по городу':$('to').value,kg}}
+['from','to','kg','m3','cg'].forEach(i=>$(i).addEventListener('input',calc));calc();
+function sw(){const a=$('from').value;$('from').value=$('to').value;$('to').value=a;calc()}
+$('parkg').innerHTML=TR.map(t=>`<div class="tr"><img src="img/${t.img}.jpg" alt="${t.n}" loading="lazy"><div class="tx"><b>${t.n}</b><table><tr><td>Грузоподъёмность</td><td>${t.t} т</td></tr><tr><td>Объём кузова</td><td>${t.v} м³</td></tr><tr><td>Машин в парке</td><td>${t.cnt}</td></tr><tr><td>Тариф межгород</td><td>${t.r} ₸/км</td></tr></table></div></div>`).join('');
+/* tracking */
+const TK={'ЖК-2418':{r:'Караганда — Алматы, MAN 10 т',s:[['Груз принят на складе отправителя','07.12, 09:20',1],['Выезд из Караганды','07.12, 13:05',1],['Балхаш, плановая остановка','07.12, 20:40',1],['В пути, 210 км до Алматы','сейчас',2],['Доставка получателю','08.12, ~16:00',0]]}};
+function trackIt(){const v=$('tn').value.trim().toUpperCase().replace(/\s/g,'');const id=v.startsWith('ЖК-')?v:v.replace('ЖК','ЖК-');const x=TK[id];const o=O.find(y=>y.id==id);
+ const row=(t,s,c)=>`<div class="row ${c}"><span class="dot"></span><div>${t}</div><small>${s}</small></div>`;
+ if(x)$('tl').innerHTML=`<b style="display:block;margin-bottom:6px">${x.r}</b>`+x.s.map(s=>row(s[0],s[1],s[2]==1?'done':s[2]==2?'now':'wait')).join('');
+ else if(o)$('tl').innerHTML=`<b style="display:block;margin-bottom:6px">${o.from} — ${o.to}</b>`+row('Заявка принята',o.d,'done')+row(o.s>=1?'Назначена машина: '+o.car:'Подбор машины',o.s>=1?'':'до 30 минут',o.s>=1?'done':'now')+row('В пути','',o.s==2?'now':o.s>2?'done':'wait')+row('Доставлено','',o.s==3?'done':'wait');
+ else $('tl').innerHTML='<div class="empty">Заявка не найдена. Проверьте номер или позвоните диспетчеру.</div>'}
+/* dispatcher */
+const KEY='zhol-orders-v2';
+const SEED=[{id:'ЖК-2431',from:'Караганда',to:'Астана',kg:4200,cl:'ТОО «СтройМаркет»',car:'',s:0,p:238000,d:'09.12 10:05'},{id:'ЖК-2430',from:'Караганда',to:'Павлодар',kg:9800,cl:'ИП Нурланов',car:'',s:0,p:412000,d:'09.12 09:12'},{id:'ЖК-2427',from:'Темиртау',to:'Алматы',kg:18500,cl:'ТОО «МеталлТрейд»',car:'Тягач 20 т · 512 KZ 09',s:1,p:1150000,d:'08.12 17:40'},{id:'ЖК-2418',from:'Караганда',to:'Алматы',kg:7200,cl:'ТОО «Агро-Дом»',car:'MAN 10 т · 271 KZ 09',s:2,p:690000,d:'07.12 09:20'},{id:'ЖК-2412',from:'Караганда',to:'Жезказган',kg:3100,cl:'ТОО «Электрон»',car:'Isuzu 5 т · 118 KZ 09',s:3,p:205000,d:'06.12 08:00'}];
+const SN=['Новая','Машина назначена','В пути','Доставлено'];
+const CARS=['Фургон 1,5 т · 621 KZ 09','Isuzu 5 т · 118 KZ 09','Isuzu 5 т · 340 KZ 09','MAN 10 т · 271 KZ 09','MAN 10 т · 905 KZ 09','Тягач 20 т · 512 KZ 09','Тягач 20 т · 077 KZ 09'];
+let O;try{O=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(!Array.isArray(O))O=SEED.map(x=>({...x}));
+let flt=-1;const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(O))}catch(e){}};
+function drender(){
+ $('fl').innerHTML=[['Все',-1],...SN.map((s,i)=>[s,i])].map(([s,i])=>`<button class="${flt==i?'on':''}" onclick="flt=${i};drender()">${s} (${i<0?O.length:O.filter(o=>o.s==i).length})</button>`).join('');
+ $('tb').innerHTML=O.filter(o=>flt<0||o.s==flt).map(o=>`<tr><td data-l="№"><b>${o.id}</b><br><small style="color:var(--mut)">${o.d}</small></td><td data-l="Маршрут">${o.from} — ${o.to}</td><td data-l="Груз">${(o.kg/1000).toFixed(1)} т</td><td data-l="Клиент">${o.cl}</td><td data-l="Машина">${o.s==0?`<select onchange="setCar('${o.id}',this.value)"><option value="">назначить</option>${CARS.map(c=>`<option>${c}</option>`).join('')}</select>`:o.car}</td><td data-l="Сумма"><b>${fmt(o.p)}</b></td><td data-l="Статус"><span class="st s${o.s}">${SN[o.s]}</span></td><td data-l="Действие">${o.s==1||o.s==2?`<button class="nx" onclick="nx('${o.id}')">${o.s==1?'Отметить выезд':'Отметить доставку'}</button>`:'—'}</td></tr>`).join('')||'<tr><td>Нет заявок</td></tr>';
+ $('d1').textContent=O.filter(o=>o.s==0).length;$('d2').textContent=O.filter(o=>o.s==2).length;$('d3').textContent=15-O.filter(o=>o.s==1||o.s==2).length;$('d4').textContent=fmt(O.filter(o=>o.s<3).reduce((a,o)=>a+o.p,0))}
+function setCar(id,c){if(!c)return;const o=O.find(x=>x.id==id);o.car=c;o.s=1;save();drender();toast(id+': назначена машина '+c)}
+function nx(id){const o=O.find(x=>x.id==id);o.s++;save();drender();toast(id+': '+SN[o.s].toLowerCase())}
+function resetD(){O=SEED.map(x=>({...x}));save();drender();toast('Демо-данные восстановлены')}
+function order(){const id='ЖК-'+(2432+O.length-5);O.unshift({id,from:last.from,to:last.to,kg:last.kg,cl:$('ph').value?'Клиент '+$('ph').value:'Заявка с сайта',car:'',s:0,p:Math.round(last.p),d:'только что'});save();drender();
+ $('ok1').innerHTML=`Заявка <b>${id}</b> принята. Диспетчер перезвонит в течение 10 минут. По этому номеру можно отследить груз.`;$('ok1').style.display='block'}
+function toast(t){const e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(e._t);e._t=setTimeout(()=>e.style.display='none',2200)}
+function go(h){location.hash=h;route()}
+function route(){const d=location.hash=='#disp';document.body.classList.toggle('dsp',d);if(d){drender();scrollTo(0,0)}}
+addEventListener('hashchange',route);route();drender();
+</script>
+</body>
+</html>

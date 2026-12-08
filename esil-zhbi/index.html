@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Есіл ЖБИ</title>
+<meta name="claude:search" content="Демо-сайт вымышленного завода железобетонных изделий в Костанае в строгом корпоративном B2B-стиле: прайс-лист ЖБИ по сериям ГОСТ с поиском и разделами, заявка с подсчётом веса и рейсов, график отгрузки, лаборатория и документы. Включает модуль поиска тендеров для отдела продаж: лента закупок с площадок, ключевые слова, избранное и взятие в работу. Похож на каталоги производителей стройматериалов и сервисы мониторинга тендеров.">
+<style>
+/* VOICE: прямой, справочный, как прайс-лист завода для снабженца
+   IDEA: заводской прайс и накладная на отгрузку
+   PICTURE: сам прайс-лист с поиском открыт в первом экране, рядом заявка
+   COLOUR and TYPE: белый, бетонный серый, графит #2f3338 и строительный оранжевый #b8460a; Arial
+   LAYOUT: шапка с поиском, слева разделы каталога, справа таблица и заявка */
+:root{color-scheme:light;--bg:#fff;--bg2:#f2f3f5;--bg3:#e5e8eb;--line:#d3d8de;--ink:#262a2f;--mute:#5f6873;--navy:#b8460a;--navy2:#963807;--gph:#2f3338;--ok:#1d7a45;--okb:#e4f2e9;--warn:#8a5a00;--warnb:#fbf0d3;--bad:#b3261e;--badb:#fbe6e4}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Arial,Helvetica,sans-serif;overflow-x:clip}
+a{color:var(--navy2)}h1,h2,h3{margin:0;line-height:1.25}h1{font-size:24px}h2{font-size:24px}h3{font-size:17px}
+.w{max-width:1240px;margin:0 auto;padding:0 max(3vw,16px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border:1px solid var(--navy);background:var(--navy);color:#fff;font:700 15px Arial,sans-serif;border-radius:3px;cursor:pointer;text-decoration:none}.btn:hover{background:var(--navy2)}.btn.o{background:#fff;color:var(--navy)}.btn.o:hover{background:var(--bg2)}.btn.s{min-height:34px;padding:0 10px;font-size:14px}
+:focus-visible{outline:2px solid #2f3338;outline-offset:2px}
+.sec{padding:clamp(32px,4.5vw,56px) 0;border-top:1px solid var(--line)}.sec.g{background:var(--bg2)}
+.sh{margin-bottom:20px}.sh p{margin:6px 0 0;color:var(--mute);max-width:680px}
+table{width:100%;border-collapse:collapse;font-size:14px;background:#fff}th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:middle}th{background:var(--bg3);font-weight:700}.n{text-align:right!important;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tw{border:1px solid var(--line);border-radius:3px;overflow-x:auto}
+.st{display:inline-block;padding:2px 8px;border-radius:3px;font-size:13px;font-weight:700;white-space:nowrap}.ok{background:var(--okb);color:var(--ok)}.wa{background:var(--warnb);color:var(--warn)}.bd{background:var(--badb);color:var(--bad)}.nv{background:#e7e9ec;color:var(--gph)}.gr{background:var(--bg3);color:var(--mute)}
+label{display:block;font-size:14px;font-weight:700;margin-bottom:4px}input,select{width:100%;font:16px Arial,sans-serif;color:var(--ink);background:#fff;border:1px solid #b3bcc6;border-radius:3px;padding:9px 12px;min-height:44px}
+.demo{font-size:13px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:900px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 12px;padding-inline-start:9em;text-align:start!important}.stack td::before{content:attr(data-l);float:inline-start;width:8.5em;margin-inline-start:-9em;color:var(--mute);white-space:normal}.stack td:empty{display:none}}
+.btn,.tw,input,select,.cart,.side,.week,.it,.flt,.sum4 div{border-radius:6px!important}.srch input{border-radius:6px 0 0 6px!important}.srch .btn{border-radius:0 6px 6px 0!important}
+.sh{text-align:center}.sh p{margin-left:auto;margin-right:auto}.sh h2::after{content:"";display:block;width:48px;height:4px;background:var(--navy);margin:10px auto 0;border-radius:2px}
+@media(max-width:600px){th{white-space:normal}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.strip{background:var(--navy);color:#fff;font-size:13px}.strip .w{display:flex;justify-content:space-between;gap:12px;min-height:32px;align-items:center;flex-wrap:wrap}.strip a{color:#fff;font-weight:700}
+.hd{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}.hd .w{display:flex;align-items:center;gap:24px;min-height:72px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}.logo b{font-size:20px;letter-spacing:.03em}.logo small{display:block;font-size:12px;color:var(--mute)}
+.hn{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}.hn a{color:var(--ink);text-decoration:none;font-size:15px;font-weight:700;padding:8px 12px;border-radius:6px}.hn a:hover{background:#f6e6da;color:var(--navy2)}
+.tel{font-weight:700;white-space:nowrap;color:var(--ink);text-decoration:none}
+.sr{position:absolute;left:-9999px}
+.top{background:#e9e7e3 radial-gradient(#d9d6d0 1px,transparent 1.5px) 0 0/14px 14px;border-bottom:1px solid var(--line);padding:clamp(28px,4vw,48px) 0;text-align:center}
+.top h1{font-size:clamp(22px,2.6vw,30px)}.top .demo{margin:6px 0 18px}
+.srch{display:flex;max-width:720px;margin:0 auto}.srch input{min-height:54px;font-size:17px;border-color:#a9a39a}.srch .btn{min-height:54px;padding:0 26px}
+.pop{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:12px 0 22px;font-size:14px;color:var(--mute);align-items:center}.pop button{border:1px solid #c9c3b9;background:#fff;border-radius:20px;padding:4px 12px;font:14px Arial,sans-serif;cursor:pointer;min-height:34px;color:var(--ink)}.pop button:hover{border-color:var(--navy)}
+.kv{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;font-size:14px;color:var(--mute)}.kv span{background:#fff;border:1px solid var(--line);border-radius:6px;padding:10px 16px;min-width:150px}.kv b{display:block;color:var(--ink);font-size:18px}
+.mb{display:none;background:#fff;border:1px solid var(--line);border-radius:6px;min-height:44px;padding:0 14px;font:700 14px Arial,sans-serif;cursor:pointer;color:var(--ink)}.hd .w{position:relative}
+@media(max-width:1000px){.mb{display:block}.hn{display:none;position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);flex-direction:column;padding:8px max(3vw,16px);gap:0;z-index:30}.hn.open{display:flex}.hn a{padding:12px 4px;border-radius:0;border-bottom:1px solid var(--line)}.tel{margin-left:auto}}
+@media(max-width:600px){.logo b{white-space:nowrap;font-size:18px}.side button[aria-pressed=true]{box-shadow:none}.strip .hide{display:none}.hd{position:static}.logo small{display:none}.tel{display:none}.mb{margin-left:auto}.kv span{min-width:0;flex:1 1 40%}.srch .btn{padding:0 14px}}
+</style>
+<div id="site">
+<div class="strip"><div class="w"><span>Диспетчер отгрузки круглосуточно: <a href="tel:+77142210315">+7 (7142) 21-03-15</a></span><span class="hide">Доставка по Костанайской области в день заказа</span></div></div>
+<header class="hd"><div class="w">
+ <a class="logo" href="#top"><svg width="44" height="44" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="6" fill="#b8460a"/><rect x="7" y="9" width="26" height="7" fill="#fff"/><rect x="7" y="19" width="26" height="7" fill="#fff"/><rect x="7" y="29" width="26" height="3" fill="#fff"/></svg><span><b>ЕСІЛ ЖБИ</b><small>Завод железобетонных изделий, Костанай</small></span></a>
+ <nav class="hn" id="hn" aria-label="Разделы"><a href="#price">Прайс</a><a href="#ship">Отгрузка</a><a href="#lab">Лаборатория</a><a href="#cont">Контакты</a><a href="#tenders">Тендеры</a></nav>
+ <a class="tel" href="tel:+77142210300">+7 (7142) 21-03-00</a>
+ <button class="mb" id="mb" type="button" aria-expanded="false" aria-controls="hn">Меню</button>
+</div></header>
+<div class="top" id="top"><div class="w">
+ <h1>Прайс-лист на железобетонные изделия</h1>
+ <p class="demo">Цены на 8 декабря 2026 года, с НДС, франко-склад завода. Демонстрационный проект, данные вымышлены.</p>
+ <form class="srch" role="search" id="hs"><label for="q" class="sr">Поиск по прайсу</label><input id="q" type="search" placeholder="Марка или изделие: ФБС 24, ПК 60, КС 15…"><button class="btn" type="submit">Найти</button></form>
+ <div class="pop" id="pop"><span>Часто ищут:</span><button type="button">ФБС</button><button type="button">ПК</button><button type="button">КС</button><button type="button">Свая</button><button type="button">Лоток</button></div>
+ <div class="kv"><span><b>212 позиций</b>в производстве</span><span><b>95 000 м³</b>бетона в год</span><span><b>с 1979 года</b>на рынке</span><span><b>до 2 часов</b>погрузка машины</span></div>
+</div></div>
+
+<style>
+#pt th,#pt td{padding:9px 8px}.cat{display:grid;grid-template-columns:200px minmax(0,1fr) 290px;gap:20px;padding-top:24px;padding-bottom:40px;align-items:start}
+.side{border:1px solid var(--line);border-radius:3px}.side button{display:flex;justify-content:space-between;width:100%;text-align:left;background:#fff;border:0;border-bottom:1px solid var(--line);padding:11px 14px;font:15px Arial,sans-serif;color:var(--ink);cursor:pointer;min-height:44px}.side button:last-child{border-bottom:0}.side button span{color:var(--mute);font-size:13px}.side button[aria-pressed=true]{background:var(--gph);color:#fff;box-shadow:inset 4px 0 var(--navy);border-color:var(--gph)}.side button[aria-pressed=true] span{color:#cfd3d8}
+.qty{width:64px;min-height:36px;padding:4px 8px;text-align:right}
+.cart{border:1px solid var(--line);border-radius:3px;background:#fff;position:sticky;top:88px}.cart h3{padding:14px 16px;border-bottom:1px solid var(--line);background:var(--bg2)}.cart .b{padding:14px 16px;display:grid;gap:10px;font-size:14px}
+.cart ul{list-style:none;margin:0;padding:0}.cart li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dashed var(--line)}.cart dl{display:grid;grid-template-columns:1fr auto;margin:0}.cart dt,.cart dd{margin:0;padding:4px 0}.cart dd{text-align:right;font-variant-numeric:tabular-nums}.cart .tt{font-weight:700;font-size:17px;color:var(--gph)}
+.trk{display:flex;gap:4px;flex-wrap:wrap}.trk i{display:block;width:26px;height:12px;background:var(--gph);border-radius:2px}
+@media(max-width:1240px){.cat{grid-template-columns:200px minmax(0,1fr)}.cart{grid-column:1/-1;position:static}}
+@media(max-width:700px){.cat{grid-template-columns:1fr}.cart{order:1}.cat>div{order:2}.side{display:flex;flex-wrap:wrap;gap:6px;border:0}.side button{flex:0 0 auto;width:auto;border:1px solid var(--line);border-radius:20px!important;gap:8px;min-height:40px;padding:6px 14px}}
+</style>
+<section class="w cat" id="price" aria-label="Каталог и прайс">
+ <nav class="side" id="side" aria-label="Разделы каталога"></nav>
+ <div><div class="tw"><table class="stack" id="pt"><thead><tr><th>Изделие</th><th class="n">Размеры, мм</th><th class="n">Масса, т</th><th class="n">Цена, ₸</th><th class="n">Наличие</th><th class="n">Кол-во</th></tr></thead><tbody></tbody></table></div><p class="demo" id="pc" style="margin-top:8px"></p></div>
+ <aside class="cart" aria-live="polite"><h3>Заявка на отгрузку</h3><div class="b" id="cart"></div></aside>
+</section>
+</div>
+
+<style>.grid2{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px}@media(max-width:900px){.grid2{grid-template-columns:1fr}}
+.week{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border:1px solid var(--line);border-radius:3px;background:#fff}.week div{padding:12px;border-right:1px solid var(--line);font-size:13px}.week div:last-child{border-right:0}.week b{display:block;font-size:14px}.week .bar{height:8px;background:var(--bg3);border-radius:2px;margin:8px 0 4px}.week .bar i{display:block;height:100%;border-radius:2px;background:var(--navy2)}
+@media(max-width:700px){.week{grid-template-columns:repeat(3,minmax(0,1fr))}.week div:nth-child(3){border-right:0}.week div:nth-child(-n+3){border-bottom:1px solid var(--line)}}</style>
+<div id="site2">
+<section class="sec g" id="ship"><div class="w">
+ <div class="sh"><h2>Отгрузка</h2><p>Загрузка погрузочных постов на неделю. Бронируйте время заранее: в пиковые дни очередь до 3 часов.</p></div>
+ <div class="week" id="week"></div>
+ <div class="grid2" style="margin-top:24px">
+  <div class="tw"><table class="stack"><thead><tr><th>Пункт доставки</th><th class="n">Расстояние</th><th class="n">Тариф, ₸/рейс</th><th class="n">Срок</th></tr></thead><tbody>
+   <tr><td>Костанай, в черте города</td><td class="n">до 25 км</td><td class="n">45 000</td><td class="n">в день заказа</td></tr>
+   <tr><td>Рудный, Лисаковск</td><td class="n">50–130 км</td><td class="n">95 000</td><td class="n">1 день</td></tr>
+   <tr><td>Астана</td><td class="n">700 км</td><td class="n">420 000</td><td class="n">2 дня</td></tr>
+   <tr><td>Петропавловск</td><td class="n">410 км</td><td class="n">265 000</td><td class="n">2 дня</td></tr>
+   <tr><td>Железнодорожная отгрузка, ст. Костанай</td><td class="n">—</td><td class="n">по тарифу КТЖ</td><td class="n">3–5 дней</td></tr>
+  </tbody></table></div>
+  <div><h3>Условия</h3><ul style="margin:10px 0 0;padding-left:20px;color:var(--mute);font-size:15px"><li>Полуприцеп 20 т, длинномер до 13,6 м для плит ПК и свай.</li><li>Паспорт качества и сертификат на каждую партию.</li><li>Отсрочка до 30 дней для подрядчиков госзаказа после проверки.</li><li>Возвратная тара (поддоны) принимается в течение 60 дней.</li></ul></div>
+ </div>
+</div></section>
+
+<section class="sec" id="lab"><div class="w">
+ <div class="sh"><h2>Лаборатория и документы</h2><p>Испытательная лаборатория аккредитована по СТ РК ISO/IEC 17025. Каждая партия испытывается на прочность и морозостойкость.</p></div>
+ <div class="tw"><table class="stack"><thead><tr><th>Показатель</th><th>Метод</th><th class="n">Требование</th><th class="n">Фактически, ноябрь 2026</th></tr></thead><tbody>
+  <tr><td>Прочность бетона ФБС, класс B15</td><td>ГОСТ 10180-2012</td><td class="n">≥ 19,6 МПа</td><td class="n">22,4 МПа</td></tr>
+  <tr><td>Морозостойкость колец КС</td><td>ГОСТ 10060-2012</td><td class="n">F150</td><td class="n">F200</td></tr>
+  <tr><td>Водонепроницаемость</td><td>ГОСТ 12730.5-2018</td><td class="n">W6</td><td class="n">W8</td></tr>
+  <tr><td>Отпускная прочность плит ПК</td><td>ГОСТ 18105-2018</td><td class="n">≥ 70%</td><td class="n">78%</td></tr>
+ </tbody></table></div>
+ <p class="demo" style="margin-top:10px">Документы: сертификат СТ РК ISO 9001-2016, сертификат СТ-KZ, аттестат аккредитации лаборатории KZ.И.11.0457. Копии высылаем по запросу.</p>
+</div></section>
+
+<section class="sec g" id="cont"><div class="w grid2">
+ <div><h2 style="margin-bottom:12px">Контакты</h2><p style="margin:0 0 10px">110000, г. Костанай, ул. Промышленная, 41. Пропускной пункт для транспорта с ул. Складской.</p>
+ <table><tbody><tr><th>Отдел продаж</th><td>+7 (7142) 21-03-00, sales@esil-zhbi.kz</td></tr><tr><th>Диспетчер отгрузки</th><td>+7 (7142) 21-03-15, круглосуточно</td></tr><tr><th>Тендерный отдел</th><td>+7 (7142) 21-03-40, tender@esil-zhbi.kz</td></tr><tr><th>Режим работы</th><td>Пн–Сб 7:00–20:00</td></tr></tbody></table></div>
+ <div><h2 style="margin-bottom:12px">Реквизиты</h2><table><tbody><tr><th>Наименование</th><td>ТОО «Есіл ЖБИ»</td></tr><tr><th>БИН</th><td>790 640 000 213</td></tr><tr><th>Банк</th><td>АО «Народный Банк Казахстана»</td></tr><tr><th>Директор</th><td>Жумабеков Ерлан Серикович</td></tr></tbody></table></div>
+</div></section>
+<footer style="background:#262a2f;color:#c3c8cf;font-size:14px;padding:26px 0"><div class="w">© 1979–2026 ТОО «Есіл ЖБИ». Демонстрационный проект, компания и данные вымышлены. <a href="#tenders" style="color:#fff">Вход для сотрудников</a></div></footer>
+</div>
+
+<style>
+#tenders{display:none;min-height:100vh;background:var(--bg2)}
+.tb{background:var(--gph);color:#fff;border-bottom:3px solid var(--navy)}.tb .w{display:flex;gap:16px;align-items:center;min-height:54px;flex-wrap:wrap}.tb a{color:#dce5ef}.tb .sp{flex:1}
+.tl{display:grid;grid-template-columns:280px minmax(0,1fr);gap:16px;padding:20px 0 40px;align-items:start}
+.flt{background:#fff;border:1px solid var(--line);border-radius:3px;padding:16px;display:grid;gap:14px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}.chips button{border:1px solid var(--line);background:#fff;border-radius:3px;padding:5px 10px;font:14px Arial,sans-serif;cursor:pointer;min-height:34px;color:var(--ink)}.chips button[aria-pressed=true]{background:#fbe9dd;border-color:var(--navy);color:#7a2f05}
+.chk label{display:flex;gap:8px;align-items:center;font-weight:400;margin:0;padding:4px 0;cursor:pointer}.chk input{width:18px;height:18px;min-height:0}
+.feed{display:grid;gap:10px}.it{background:#fff;border:1px solid var(--line);border-radius:3px;padding:14px 16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px}
+.it h3{font-size:16px;font-weight:700}.it .m{font-size:13px;color:var(--mute);display:flex;gap:14px;flex-wrap:wrap}.it .r{text-align:right;display:grid;gap:6px;justify-items:end;align-content:start}.it .sum{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.it mark{background:#fff2c2;padding:0 2px}.it .ac{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.star{background:none;border:1px solid var(--line);border-radius:3px;min-height:34px;padding:0 10px;cursor:pointer;font:14px Arial,sans-serif;color:var(--ink)}.star[aria-pressed=true]{border-color:#c99a10;color:#8a5a00;background:#fff8e0}
+.sum4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:12px}.sum4 div{background:#fff;border:1px solid var(--line);border-radius:3px;padding:10px 12px;font-size:13px;color:var(--mute)}.sum4 b{display:block;font-size:20px;color:var(--ink)}
+@media(max-width:900px){.tl{grid-template-columns:1fr}.sum4{grid-template-columns:1fr 1fr}}@media(max-width:560px){.it{grid-template-columns:1fr}.it .r{justify-items:start;text-align:left}}
+</style>
+<div id="tenders">
+ <div class="tb"><div class="w"><b>Есіл ЖБИ · Поиск тендеров</b><span class="sp"></span><span style="font-size:14px">М. Оспанова, отдел продаж</span><a href="#top">На сайт</a></div></div>
+ <div class="w"><p class="demo" style="margin:14px 0 0">Тестовая лента закупок. Избранное и статусы сохраняются только в этом браузере.</p>
+ <div class="tl">
+  <aside class="flt">
+   <div><label>Ключевые слова</label><div class="chips" id="kw"></div><form id="kwf" style="display:flex;gap:6px;margin-top:8px"><input id="kwi" placeholder="Добавить слово" aria-label="Добавить ключевое слово" style="min-height:36px"><button class="btn s" type="submit">+</button></form></div>
+   <div class="chk"><label style="font-weight:700">Площадки</label><div id="pls"></div></div>
+   <div><label for="reg">Регион</label><select id="reg"><option value="">Все регионы</option></select></div>
+   <div><label for="view">Показать</label><select id="view"><option value="all">Все подходящие</option><option value="fav">Только избранное</option><option value="work">Взятые в работу</option></select></div>
+  </aside>
+  <div><div class="sum4" id="s4"></div><div class="feed" id="feed"></div></div>
+ </div></div>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s);const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const fmt=n=>new Intl.NumberFormat('ru-RU').format(Math.round(n));
+const P=[['Фундаменты','ФБС 24.4.6-Т','Блок фундаментный','ГОСТ 13579-2018','2380×400×580',1.3,38600,'есть'],['Фундаменты','ФБС 24.6.6-Т','Блок фундаментный','ГОСТ 13579-2018','2380×600×580',1.96,52400,'есть'],['Фундаменты','ФЛ 12.24-2','Плита ленточного фундамента','ГОСТ 13580-85','2380×1200×300',1.38,61800,'есть'],['Плиты','ПК 60.15-8','Плита перекрытия многопустотная','серия 1.141-1','5980×1490×220',2.8,148500,'есть'],['Плиты','ПК 42.12-8','Плита перекрытия многопустотная','серия 1.141-1','4180×1190×220',1.6,96200,'под заказ'],['Плиты','ПД 6.15','Плита дорожная','ГОСТ 21924.0-84','6000×1500×180',3.9,176000,'есть'],['Плиты','ПАГ-14','Плита аэродромная','ГОСТ 25912-2015','6000×2000×140',4.2,212000,'мало'],['Колодцы','КС 10.9','Кольцо стеновое','ГОСТ 8020-2016','Ø1000, h 890',0.6,24800,'есть'],['Колодцы','КС 15.9','Кольцо стеновое','ГОСТ 8020-2016','Ø1500, h 890',0.9,39900,'есть'],['Колодцы','ПП 15-1','Плита перекрытия колодца','ГОСТ 8020-2016','Ø1680, 150',0.55,31200,'есть'],['Сваи','С 80.30-8','Свая забивная','серия 1.011.1-10','8000×300×300',1.83,118000,'под заказ'],['Сваи','С 120.35-10','Свая забивная','серия 1.011.1-10','12000×350×350',3.7,236000,'под заказ'],['Лотки','Л 4-8','Лоток теплотрассы','серия 3.006.1-2.87','2970×780×530',1.07,58700,'есть'],['Лотки','БР 100.30.15','Бортовой камень','ГОСТ 6665-91','1000×300×150',0.11,4300,'есть'],['Опоры','СВ 105-5','Стойка вибрированная ЛЭП','ТУ 5863-007','10500×280×165',1.15,87500,'мало']];
+const S=['Все',...new Set(P.map(p=>p[0]))];let sec='Все',q='';const Q={};
+try{Object.assign(Q,JSON.parse(localStorage.getItem('esil-cart-v1'))||{})}catch(e){}
+const sv=()=>{try{localStorage.setItem('esil-cart-v1',JSON.stringify(Q))}catch(e){}};
+function side(){$('#side').innerHTML=S.map(s=>`<button type="button" aria-pressed="${s===sec}" data-s="${s}">${s}<span>${s==='Все'?P.length:P.filter(p=>p[0]===s).length}</span></button>`).join('')}
+const av={'есть':'ok','мало':'wa','под заказ':'gr'};
+function table(){const ql=q.toLowerCase();const r=P.map((p,i)=>[p,i]).filter(([p])=>(sec==='Все'||p[0]===sec)&&(!ql||(p[1]+' '+p[2]+' '+p[3]).toLowerCase().includes(ql)));
+ $('#pt tbody').innerHTML=r.map(([p,i])=>`<tr><td><b>${p[1]}</b><br><span class="demo">${p[2]} · ${p[3]}</span></td><td class="n">${p[4]}</td><td class="n">${String(p[5]).replace('.',',')}</td><td class="n">${fmt(p[6])}</td><td class="n"><span class="st ${av[p[7]]}">${p[7]}</span></td><td class="n"><input class="qty" type="number" min="0" max="999" value="${Q[i]||''}" data-i="${i}" aria-label="Количество ${p[1]}" inputmode="numeric"></td></tr>`).join('')||'<tr><td colspan="6">Ничего не найдено. Проверьте марку или выберите другой раздел.</td></tr>';
+ $('#pc').textContent=`Позиций: ${r.length}. Укажите количество, и заявка справа посчитает вес, сумму и число машин.`}
+function cart(){const it=Object.entries(Q).filter(([,v])=>v>0).map(([i,v])=>[P[i],v]);
+ if(!it.length){$('#cart').innerHTML='<p class="demo" style="margin:0">Заявка пуста. Укажите количество в колонке «Кол-во».</p>';return}
+ const sum=it.reduce((a,[p,v])=>a+p[6]*v,0),mass=it.reduce((a,[p,v])=>a+p[5]*v,0),tr=Math.ceil(mass/20);
+ $('#cart').innerHTML=`<ul>${it.map(([p,v])=>`<li><span>${p[1]} × ${v}</span><span class="n">${fmt(p[6]*v)} ₸</span></li>`).join('')}</ul><dl><dt>Общая масса</dt><dd>${mass.toFixed(1).replace('.',',')} т</dd><dt>Машин по 20 т</dt><dd>${tr}</dd><dt class="tt">Итого с НДС</dt><dd class="tt">${fmt(sum)} ₸</dd></dl><div class="trk" aria-hidden="true">${'<i></i>'.repeat(Math.min(tr,30))}</div><button class="btn" type="button" id="send">Отправить заявку</button><button class="btn o" type="button" id="clr">Очистить</button><p class="demo" id="sent" style="margin:0"></p>`}
+side();table();cart();
+$('#side').addEventListener('click',e=>{const b=e.target.closest('button[data-s]');if(b){sec=b.dataset.s;side();table()}});
+$('#pt').addEventListener('input',e=>{const i=e.target.dataset.i;if(i===undefined)return;const v=Math.max(0,Math.min(999,parseInt(e.target.value)||0));if(v)Q[i]=v;else delete Q[i];sv();cart()});
+$('#cart').addEventListener('click',e=>{if(e.target.id==='clr'){for(const k in Q)delete Q[k];sv();table();cart()}if(e.target.id==='send')$('#sent').textContent=`Заявка З-${String(Date.now()).slice(-5)} сформирована. В демо-версии она никуда не отправляется; на рабочем сайте её получит диспетчер отгрузки.`});
+$('#mb').addEventListener('click',()=>{const o=$('#hn').classList.toggle('open');$('#mb').setAttribute('aria-expanded',String(o))});$('#hn').addEventListener('click',e=>{if(e.target.closest('a')){$('#hn').classList.remove('open');$('#mb').setAttribute('aria-expanded','false')}});
+$('#pop').addEventListener('click',e=>{if(e.target.matches('button')){$('#q').value=e.target.textContent;q=e.target.textContent;sec='Все';side();table();$('#price').scrollIntoView({behavior:'smooth'})}});
+$('#hs').addEventListener('submit',e=>{e.preventDefault();q=$('#q').value.trim();sec='Все';side();table();location.hash='';$('#price').scrollIntoView({behavior:'smooth'})});
+$('#q').addEventListener('input',()=>{q=$('#q').value.trim();table()});
+const days=['Пн 7','Вт 8','Ср 9','Чт 10','Пт 11','Сб 12'],load=[92,78,64,85,96,40];
+$('#week').innerHTML=days.map((d,i)=>`<div><b>${d} дек.</b><div class="bar"><i style="width:${load[i]}%;${load[i]>90?'background:var(--bad)':''}"></i></div>${load[i]}% загрузки · ${load[i]>90?'<span class="st bd">очередь</span>':load[i]<60?'<span class="st ok">свободно</span>':'<span class="st wa">плотно</span>'}</div>`).join('');
+
+/* tender search */
+const PL=['goszakup.gov.kz','zakup.sk.kz','Mitwork','ETS-Tender'];
+const T=[['ГЗ-26-0458102','Приобретение фундаментных блоков ФБС для строительства школы на 600 мест','ГУ «Отдел строительства г. Костанай»','goszakup.gov.kz','Костанайская',48600000,'2026-12-14'],['СК-26-120331','Поставка железобетонных колец и плит перекрытия колодцев','ТОО «Казахтелеком Сервис»','zakup.sk.kz','Костанайская',12300000,'2026-12-11'],['ГЗ-26-0457760','Плиты дорожные ПД для подъездной дороги','ГУ «Управление пассажирского транспорта и автодорог»','goszakup.gov.kz','Костанайская',96400000,'2026-12-18'],['МВ-26-31102','Сваи забивные С 120.35 для фундамента ОФ','АО «ССГПО»','Mitwork','Костанайская',184000000,'2026-12-20'],['ГЗ-26-0455012','Лотки теплотрассы и плиты покрытия','ГКП «Петропавловские тепловые сети»','goszakup.gov.kz','Северо-Казахстанская',37900000,'2026-12-09'],['ЕТ-26-5631','Плиты перекрытия ПК для жилого комплекса','ТОО «Базис-А»','ETS-Tender','Астана',212000000,'2026-12-22'],['ГЗ-26-0451877','Бортовой камень БР 100.30.15, 12 000 шт.','ГУ «Отдел ЖКХ г. Рудный»','goszakup.gov.kz','Костанайская',51600000,'2026-12-16'],['СК-26-119873','Стойки СВ 105 для реконструкции ВЛ 10 кВ','АО «KEGOC»','zakup.sk.kz','Акмолинская',73100000,'2026-12-12'],['ГЗ-26-0453350','Ремонт кровли административного здания','ГУ «Аппарат акима»','goszakup.gov.kz','Костанайская',8400000,'2026-12-10'],['МВ-26-30998','Кольца КС 15.9 и днища для канализации','ТОО «Костанай-Су»','Mitwork','Костанайская',19800000,'2026-12-15']];
+let KW=['ФБС','фундамент','плит','кольц','свай','лотк','бортов','стойк'];const ON=new Set(KW);const PLON=new Set(PL);const ST={};
+try{const s=JSON.parse(localStorage.getItem('esil-tender-v1'));if(s){(s.kw||[]).forEach(k=>{if(!KW.includes(k))KW.push(k)});ON.clear();(s.on||KW).forEach(k=>ON.add(k));Object.assign(ST,s.st||{})}}catch(e){}
+const persist=()=>{try{localStorage.setItem('esil-tender-v1',JSON.stringify({kw:KW,on:[...ON],st:ST}))}catch(e){}};
+$('#pls').innerHTML=PL.map(p=>`<label><input type="checkbox" value="${p}" checked>${p}</label>`).join('');
+[...new Set(T.map(t=>t[4]))].forEach(r=>$('#reg').insertAdjacentHTML('beforeend',`<option>${r}</option>`));
+const rx=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+const today=new Date();today.setHours(0,0,0,0);
+function feed(){$('#kw').innerHTML=KW.map(k=>`<button type="button" aria-pressed="${ON.has(k)}" data-k="${esc(k)}">${esc(k)}</button>`).join('');
+ const act=[...ON],reg=$('#reg').value,view=$('#view').value;
+ let rows=T.map(t=>{const hits=act.filter(k=>t[1].toLowerCase().includes(k.toLowerCase()));return{t,hits}}).filter(({t,hits})=>hits.length&&PLON.has(t[3])&&(!reg||t[4]===reg));
+ const fav=Object.values(ST).filter(s=>s.f).length,work=Object.values(ST).filter(s=>s.w).length;
+ $('#s4').innerHTML=`<div>Подходящих<b>${rows.length}</b></div><div>На сумму, ₸<b>${fmt(rows.reduce((a,r)=>a+r.t[5],0)/1e6)} млн</b></div><div>В избранном<b>${fav}</b></div><div>В работе<b>${work}</b></div>`;
+ if(view==='fav')rows=rows.filter(r=>ST[r.t[0]]?.f);if(view==='work')rows=rows.filter(r=>ST[r.t[0]]?.w);
+ rows.sort((a,b)=>a.t[6].localeCompare(b.t[6]));
+ const re=act.length?new RegExp('('+act.map(rx).join('|')+')','gi'):null;
+ $('#feed').innerHTML=rows.map(({t,hits})=>{const d=Math.round((new Date(t[6]+'T00:00:00')-today)/864e5),s=ST[t[0]]||{};const title=esc(t[1]).replace(re,'<mark>$1</mark>');
+  return `<article class="it"><div><h3>${title}</h3><div class="m"><span>${t[0]}</span><span>${esc(t[2])}</span><span>${t[3]}</span><span>${t[4]} обл.</span></div></div><div class="r"><span class="sum">${fmt(t[5])} ₸</span><span class="st ${d<=2?'bd':d<=6?'wa':'gr'}">${d<0?'приём завершён':d===0?'сегодня':'осталось '+d+' дн.'}</span></div>
+  <div class="ac"><span class="st nv">совпадений: ${hits.length}</span><button class="star" type="button" aria-pressed="${!!s.f}" data-f="${t[0]}">${s.f?'★ В избранном':'☆ В избранное'}</button>${s.w?`<span class="st ok">В работе · М. Оспанова</span><button class="btn o s" type="button" data-u="${t[0]}">Снять</button>`:`<button class="btn s" type="button" data-w="${t[0]}">Взять в работу</button>`}</div></article>`}).join('')||'<p class="demo" style="background:#fff;border:1px solid var(--line);padding:16px;margin:0">Нет закупок по выбранным условиям. Включите больше ключевых слов или площадок.</p>'}
+$('#kw').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;const k=b.dataset.k;ON.has(k)?ON.delete(k):ON.add(k);persist();feed()});
+$('#kwf').addEventListener('submit',e=>{e.preventDefault();const v=$('#kwi').value.trim();if(v&&!KW.includes(v)){KW.push(v);ON.add(v);persist()}$('#kwi').value='';feed()});
+$('#pls').addEventListener('change',e=>{e.target.checked?PLON.add(e.target.value):PLON.delete(e.target.value);feed()});
+$('#reg').addEventListener('change',feed);$('#view').addEventListener('change',feed);
+$('#feed').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const id=b.dataset.f||b.dataset.w||b.dataset.u;if(!id)return;const s=ST[id]=ST[id]||{};if(b.dataset.f)s.f=!s.f;if(b.dataset.w)s.w=true;if(b.dataset.u)s.w=false;persist();feed()});
+function route(){const t=location.hash==='#tenders';['#site','#site2'].forEach(s=>$(s).style.display=t?'none':'block');$('#tenders').style.display=t?'block':'none';if(t){feed();scrollTo(0,0)}}
+addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>

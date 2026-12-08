@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ағаш Үй — корпусная мебель на заказ, Астана</title>
+<style>
+:root{--acc:#243b5e;--acc2:#1a2c47;--acc3:#e9eef5;--gr:#f4f5f7;--gr2:#e7eaee;--line:#d7dce2;--ink:#2b2e33;--mut:#606873;--ok:#2e7d32;--warn:#a86b00;--err:#c62828}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Open Sans","Segoe UI",Arial,sans-serif;color:var(--ink);background:#fff;font-size:15px;line-height:1.55}
+a{color:inherit}button{font:inherit;cursor:pointer}input,select{font:inherit;color:inherit}
+img{display:block;max-width:100%}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+.hero .wrap>*,.kc>*,.cont>*{min-width:0}
+/* header */
+.util{border-bottom:1px solid var(--line);font-size:13px;color:var(--mut)}
+.util .wrap{display:flex;gap:22px;height:34px;align-items:center}
+.util .r{margin-left:auto}
+.hd{background:#fff;border-bottom:2px solid var(--acc);position:sticky;top:0;z-index:30}
+.hd .wrap{display:flex;align-items:center;gap:24px;height:66px}
+.logo{text-decoration:none;white-space:nowrap}
+.logo b{display:block;font-size:19px;color:var(--acc);letter-spacing:.01em;line-height:1.1}
+.logo small{display:block;font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.08em}
+.nav{display:flex;gap:2px;margin-left:12px}
+.nav a{text-decoration:none;padding:8px 12px;font-size:14px;font-weight:600;white-space:nowrap}
+.nav a:hover{color:var(--acc);background:var(--gr)}
+.hd .tel{margin-left:auto;text-decoration:none;font-weight:700;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--acc);color:#fff;border:1px solid var(--acc);border-radius:3px;padding:10px 20px;font-weight:600;font-size:14px;text-decoration:none;min-height:44px;white-space:nowrap}
+.btn:hover{background:var(--acc2)}
+.btn.sec{background:#fff;color:var(--acc)}
+.mb{display:none;margin-left:auto;border:1px solid var(--line);background:#fff;border-radius:3px;padding:8px 12px}
+/* hero */
+.hero{background:var(--gr);border-bottom:1px solid var(--line)}
+.hero .wrap{display:grid;grid-template-columns:.95fr 1.05fr;gap:40px;padding-top:40px;padding-bottom:40px;align-items:center}
+h1{font-size:30px;line-height:1.28;margin-bottom:14px;font-weight:700}
+.lead{color:var(--mut);font-size:16px;margin-bottom:20px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);background:#fff;border:1px solid var(--line);margin-top:24px}
+.facts div{padding:12px 14px;border-right:1px solid var(--line)}
+.facts div:last-child{border-right:0}
+.facts b{display:block;font-size:19px;color:var(--acc)}
+.facts small{color:var(--mut);font-size:12px}
+.hp{border:1px solid var(--line);background:#fff;position:relative}
+.hp img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.hp .cap{position:absolute;left:0;bottom:0;background:#fff;padding:8px 12px;font-size:13px;border-top:1px solid var(--line);border-right:1px solid var(--line)}
+/* sections */
+section{padding:54px 0;border-bottom:1px solid var(--line)}
+.gray{background:var(--gr)}
+.sh{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:22px;flex-wrap:wrap}
+h2{font-size:24px;line-height:1.3;font-weight:700}
+.sh p{color:var(--mut);font-size:14px;max-width:480px}
+/* gallery */
+.tabs{display:flex;border:1px solid var(--line);margin-bottom:18px;width:max-content;max-width:100%;flex-wrap:wrap}
+.tabs button{border:0;border-right:1px solid var(--line);background:#fff;padding:9px 16px;font-size:14px}
+.tabs button:last-child{border-right:0}
+.tabs button.on{background:var(--acc);color:#fff}
+.gal{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.it{border:1px solid var(--line);background:#fff;display:flex;flex-direction:column}
+.it img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.it .tx{padding:12px 14px;flex:1;display:flex;flex-direction:column}
+.it b{font-size:15px}
+.it small{color:var(--mut);font-size:13px}
+.it .pr{margin-top:auto;padding-top:10px;border-top:1px solid var(--gr2);margin-top:10px;display:flex;justify-content:space-between;font-size:13px;color:var(--mut)}
+.it .pr span{font-weight:700;color:var(--acc)}
+/* kitchen configurator */
+.kc{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);background:#fff}
+.kc .l{border-right:1px solid var(--line)}
+.stp{padding:18px 20px;border-bottom:1px solid var(--line)}
+.stp:last-child{border-bottom:0}
+.stp h3{font-size:15px;font-weight:700;margin-bottom:12px;display:flex;gap:10px;align-items:center}
+.stp h3 i{font-style:normal;width:24px;height:24px;border:1px solid var(--acc);color:var(--acc);display:inline-flex;align-items:center;justify-content:center;font-size:12px;border-radius:2px;flex:0 0 auto}
+.lay{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line)}
+.lay button{border:0;border-right:1px solid var(--line);background:#fff;padding:10px 6px;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13px;color:var(--mut);min-height:44px}
+.lay button:last-child{border-right:0}
+.lay button.on{background:var(--acc3);color:var(--acc);font-weight:700;box-shadow:inset 0 -3px 0 var(--acc)}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.f{display:block;font-size:13px;color:var(--mut)}
+.f input,.f select{display:block;width:100%;margin-top:4px;border:1px solid var(--line);border-radius:3px;padding:9px 10px;font-size:15px;background:#fff;min-height:42px}
+.f input:disabled{background:var(--gr);color:#a0a7af}
+.opt{display:grid;gap:0;border:1px solid var(--line)}
+.opt label{display:grid;grid-template-columns:20px 30px 1fr auto;gap:10px;align-items:center;padding:9px 12px;border-bottom:1px solid var(--line);cursor:pointer;font-size:14px}
+.opt label:last-child{border-bottom:0}
+.opt input{accent-color:var(--acc);width:16px;height:16px}
+.opt i{width:28px;height:20px;border:1px solid rgba(0,0,0,.15);display:block}
+.opt small{color:var(--mut);font-size:12px;white-space:nowrap}
+.opt.noi label{grid-template-columns:20px 1fr auto}
+.sw{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.sw button{width:34px;height:34px;border:1px solid var(--line);border-radius:2px;padding:0}
+.sw button.on{outline:2px solid var(--acc);outline-offset:2px}
+.kc .r{display:flex;flex-direction:column}
+.plan{border-bottom:1px solid var(--line);background:#f7f9fb}
+.plan .ph{display:flex;justify-content:space-between;padding:10px 16px;font-size:12px;color:var(--mut);border-bottom:1px solid var(--line);background:#fff;flex-wrap:wrap;gap:6px}
+.plan svg{width:100%;height:auto;display:block}
+.est{padding:14px 20px}
+.est table{width:100%;border-collapse:collapse;font-size:13px}
+.est th{text-align:left;font-weight:600;color:var(--mut);font-size:12px;padding:6px 0;border-bottom:1px solid var(--line)}
+.est th:last-child,.est td:last-child{text-align:right}
+.est td{padding:7px 0;border-bottom:1px solid var(--gr2)}
+.est td:last-child{white-space:nowrap;font-weight:600}
+.tot{display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-top:2px solid var(--ink);margin-top:10px;padding-top:12px;flex-wrap:wrap}
+.tot b{font-size:24px;color:var(--acc)}
+.tot small{display:block;color:var(--mut);font-size:12px}
+.kc .r .act{padding:0 20px 20px;display:flex;gap:10px;margin-top:auto}
+.kc .r .act .btn{flex:1}
+/* tables */
+.tbl{border:1px solid var(--line);background:#fff}
+table.t{width:100%;border-collapse:collapse;font-size:14px}
+.t th{background:var(--acc);color:#fff;text-align:left;font-weight:600;padding:10px 14px;font-size:13px}
+.t td{padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+.t tr:last-child td{border-bottom:0}
+.t td:first-child{font-weight:600}
+.t .sq{display:inline-block;width:14px;height:14px;border:1px solid rgba(0,0,0,.15);vertical-align:-2px;margin-right:8px}
+.proc{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);background:#fff}
+.proc div{padding:18px;border-right:1px solid var(--line)}
+.proc div:last-child{border-right:0}
+.proc em{font-style:normal;font-size:12px;font-weight:700;color:var(--acc);display:block;margin-bottom:6px}
+.proc b{display:block;margin-bottom:4px}
+.proc small{color:var(--mut);font-size:13px}
+/* contact */
+.cont{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);background:#fff}
+.cont .info{padding:24px;border-right:1px solid var(--line)}
+.cont dl{display:grid;grid-template-columns:130px 1fr;gap:10px 14px;font-size:14px;margin-top:14px}
+.cont dt{color:var(--mut)}
+.cont form{padding:24px}
+.fld{display:block;margin-bottom:12px;font-size:13px;color:var(--mut)}
+.fld input,.fld select{display:block;width:100%;border:1px solid var(--line);border-radius:3px;padding:10px;margin-top:4px;min-height:42px;background:#fff;font-size:15px;color:var(--ink)}
+.ok{display:none;border:1px solid #b9dcbb;background:#eef7ee;color:var(--ok);padding:10px 12px;margin-top:10px;font-size:14px}
+footer{background:#222b38;color:#b7c0cb;font-size:13px;padding:28px 0}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer b{color:#fff}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:3px;display:none;z-index:70;font-size:14px;max-width:90vw}
+/* admin */
+#orders{display:none}
+body.adm #site{display:none}body.adm #orders{display:block}
+.atop{background:var(--acc);color:#fff}
+.atop .wrap{display:flex;align-items:center;gap:14px;min-height:58px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
+.atop .logo b,.atop .logo small{color:#fff}
+.atop .sp{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.atop .btn{min-height:36px;padding:6px 12px;background:#fff;color:var(--acc)}
+.atop .btn.sec{background:transparent;color:#fff;border-color:rgba(255,255,255,.5)}
+.ak{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);margin:20px 0}
+.ak div{padding:14px 16px;border-right:1px solid var(--line)}
+.ak div:last-child{border-right:0}
+.ak b{display:block;font-size:22px}
+.ak small{color:var(--mut);font-size:12px}
+table.lt{width:100%;border-collapse:collapse;font-size:14px;border:1px solid var(--line)}
+.lt th{background:var(--gr);text-align:left;font-size:12px;color:var(--mut);padding:9px 12px;border-bottom:1px solid var(--line);font-weight:600}
+.lt td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.lt td b{white-space:nowrap}
+.prog{display:grid;grid-template-columns:repeat(5,1fr);gap:3px;min-width:220px}
+.prog span{height:6px;background:var(--gr2)}
+.prog span.d{background:var(--ok)}
+.prog span.c{background:var(--acc)}
+.lt .stg{font-size:12px;color:var(--mut);margin-top:4px}
+.lt .nx{border:1px solid var(--acc);background:#fff;color:var(--acc);border-radius:3px;padding:5px 10px;font-size:13px;white-space:nowrap}
+.dl{color:var(--err);font-weight:600}
+@media(max-width:1100px){
+ .nav{display:none}.nav.on{display:flex;flex-direction:column;position:absolute;top:66px;left:0;right:0;background:#fff;border-bottom:1px solid var(--line);padding:8px 20px 14px;margin:0}
+ .mb{display:block}.hd .tel,.hd>.wrap>.btn{display:none}
+}
+@media(max-width:960px){
+ .hero .wrap,.kc,.cont{grid-template-columns:1fr}
+ .kc .l{border-right:0;border-bottom:1px solid var(--line)}
+ .cont .info{border-right:0;border-bottom:1px solid var(--line)}
+ .gal{grid-template-columns:repeat(2,1fr)}
+ .proc{grid-template-columns:repeat(2,1fr)}.proc div{border-bottom:1px solid var(--line)}
+ table.lt,.lt thead,.lt tbody,.lt tr,.lt td,table.t,.t tbody,.t tr,.t td{display:block}
+ .lt thead,.t thead{display:none}
+ .lt tr{border-bottom:1px solid var(--line);padding:8px 12px}.lt td{border:0;padding:4px 0;display:flex;justify-content:space-between;gap:12px;text-align:right}
+ .lt td:before{content:attr(data-l);color:var(--mut);font-size:12px;text-align:left;flex:0 0 auto}
+ .lt td>*{max-width:66%}.prog{min-width:0;width:160px}
+ .t tr{border-bottom:1px solid var(--line);padding:10px 14px}.t td{border:0;padding:2px 0}
+ .util .l2{display:none}
+}
+@media(max-width:640px){
+ h1{font-size:24px}h2{font-size:21px}section{padding:38px 0}
+ .gal,.proc{grid-template-columns:1fr}
+ .facts,.ak{grid-template-columns:repeat(2,1fr)}.facts div:nth-child(2),.ak div:nth-child(2){border-right:0}.facts div:nth-child(-n+2),.ak div:nth-child(-n+2){border-bottom:1px solid var(--line)}
+ .g3{grid-template-columns:1fr 1fr}
+ .stp{padding:16px}.est{padding:12px 16px}.kc .r .act{padding:0 16px 16px;flex-direction:column}
+ .opt label{grid-template-columns:18px 24px 1fr;}.opt label small{grid-column:3}
+ .opt.noi label{grid-template-columns:18px 1fr}.opt.noi label small{grid-column:2}
+ .cont dl{grid-template-columns:1fr;gap:2px}.cont dd{margin-bottom:8px}
+ .util .r{display:none}
+ .wrap{padding:0 14px}
+}
+</style>
+</head>
+<body>
+<div id="site">
+<div class="util"><div class="wrap"><span>г. Астана, ул. Жансугурова, 8/1</span><span class="l2">Пн–Сб 10:00–19:00</span><span class="r">order@agashui.kz</span></div></div>
+<header class="hd"><div class="wrap">
+ <a class="logo" href="#"><b>АҒАШ ҮЙ</b><small>мебельное производство</small></a>
+ <nav class="nav" id="nav"><a href="#works">Работы</a><a href="#kitchen">Расчёт кухни</a><a href="#mat">Материалы</a><a href="#proc">Этапы</a><a href="#cont">Контакты</a><a href="#" onclick="go('orders');return false">Кабинет</a></nav>
+ <a class="tel" href="tel:+77172550000">+7 717 255 00 00</a>
+ <a class="btn" href="#cont">Вызвать дизайнера</a>
+ <button class="mb" onclick="document.getElementById('nav').classList.toggle('on')">Меню</button>
+</div></header>
+
+<div class="hero"><div class="wrap">
+ <div>
+  <h1>Кухни, шкафы и гардеробные на заказ с собственным производством в Астане</h1>
+  <p class="lead">Проектируем мебель под размеры помещения, изготавливаем на оборудовании с ЧПУ и собираем на объекте. Работаем с частными клиентами, застройщиками и дизайнерами интерьера.</p>
+  <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="#kitchen">Рассчитать кухню</a><a class="btn sec" href="#works">Посмотреть работы</a></div>
+  <div class="facts"><div><b>640+</b><small>выполненных проектов</small></div><div><b>21 день</b><small>срок изготовления</small></div><div><b>5 лет</b><small>гарантия по договору</small></div></div>
+ </div>
+ <div class="hp"><img src="img/mb_hero.jpg" alt="Кухня на заказ"><div class="cap">Кухня с островом, ЖК Highvill</div></div>
+</div></div>
+
+<section id="works"><div class="wrap">
+ <div class="sh"><h2>Выполненные проекты</h2><p>Стоимость указана за комплект с доставкой и монтажом на момент заказа.</p></div>
+ <div class="tabs" id="tabs"></div>
+ <div class="gal" id="gal"></div>
+</div></section>
+
+<section id="kitchen" class="gray"><div class="wrap">
+ <div class="sh"><h2>Расчёт стоимости кухни</h2><p>Укажите планировку, размеры и материалы. После замера дизайнер подготовит 3D-проект, расхождение с расчётом не более 10%.</p></div>
+ <div class="kc">
+  <div class="l">
+   <div class="stp"><h3><i>1</i>Планировка</h3><div class="lay" id="lay"></div></div>
+   <div class="stp"><h3><i>2</i>Размеры стен, см</h3><div class="g3" id="lens"></div>
+    <label class="f" style="margin-top:10px">Высота верхних шкафов<select id="uh"><option value="72">720 мм, стандарт</option><option value="92">920 мм, до потолка 2,7 м</option></select></label></div>
+   <div class="stp"><h3><i>3</i>Фасады</h3>
+    <div class="opt" id="fc"></div>
+    <div class="sw" id="sw"></div></div>
+   <div class="stp"><h3><i>4</i>Столешница и фурнитура</h3>
+    <div class="opt noi" id="tp"></div>
+    <div class="opt noi" id="hw" style="margin-top:10px"></div></div>
+  </div>
+  <div class="r">
+   <div class="plan"><div class="ph"><span>План кухни, вид сверху</span><span id="pinfo"></span></div><div id="pl"></div></div>
+   <div class="est"><table><thead><tr><th>Позиция</th><th>Сумма</th></tr></thead><tbody id="et"></tbody></table>
+    <div class="tot"><div><small>Итого с доставкой и монтажом</small><b id="sum"></b></div><small id="days"></small></div></div>
+   <div class="act"><a class="btn" href="#cont" onclick="pref()">Заказать замер</a><button class="btn sec" onclick="toast('Демо: смета отправлена в WhatsApp')">Отправить смету</button></div>
+  </div>
+ </div>
+</div></section>
+
+<section id="mat"><div class="wrap">
+ <div class="sh"><h2>Материалы и комплектующие</h2><p>Закупаем напрямую у дистрибьюторов, на все материалы есть сертификаты и паспорта качества.</p></div>
+ <div class="tbl"><table class="t"><thead><tr><th>Материал</th><th>Производитель</th><th>Характеристики</th><th>Применение</th></tr></thead><tbody>
+  <tr><td><span class="sq" style="background:#c9a77c"></span>ЛДСП</td><td>Egger, Австрия</td><td>16 и 18 мм, класс эмиссии E1, более 200 декоров</td><td>корпуса, фасады эконом</td></tr>
+  <tr><td><span class="sq" style="background:#59693f"></span>МДФ в эмали</td><td>Kronospan, производство в Казахстане</td><td>19 мм, матовая или глянцевая эмаль, цвет по RAL</td><td>фасады</td></tr>
+  <tr><td><span class="sq" style="background:#a7774a"></span>Шпон дуба</td><td>Fantoni, Италия</td><td>натуральный шпон 0,6 мм, масло или лак</td><td>фасады премиум</td></tr>
+  <tr><td><span class="sq" style="background:#e4e0da"></span>Искусственный камень</td><td>Grandex, Корея</td><td>12 мм, бесшовное соединение, интегрированная мойка</td><td>столешницы</td></tr>
+  <tr><td><span class="sq" style="background:#9aa3ad"></span>Фурнитура</td><td>Blum, Hettich, Boyard</td><td>доводчики, системы выдвижения, подъёмные механизмы</td><td>все изделия</td></tr>
+ </tbody></table></div>
+</div></section>
+
+<section id="proc" class="gray"><div class="wrap">
+ <div class="sh"><h2>Этапы работы</h2><p>Фотоотчёт из цеха на каждом этапе в WhatsApp.</p></div>
+ <div class="proc">
+  <div><em>Этап 1 · 1–2 дня</em><b>Замер и 3D-проект</b><small>Дизайнер приезжает с образцами, проект бесплатно</small></div>
+  <div><em>Этап 2 · 1 день</em><b>Договор</b><small>Фиксированная цена и срок, предоплата 50%</small></div>
+  <div><em>Этап 3 · 18–21 день</em><b>Производство</b><small>Раскрой на ЧПУ, кромкование, покраска фасадов</small></div>
+  <div><em>Этап 4 · 1–2 дня</em><b>Доставка и сборка</b><small>Монтаж, подключение техники, вывоз упаковки</small></div>
+ </div>
+</div></section>
+
+<section id="cont"><div class="wrap">
+ <div class="cont">
+  <div class="info"><h2>Контакты</h2><dl><dt>Шоурум и цех</dt><dd>г. Астана, ул. Жансугурова, 8/1</dd><dt>Телефон</dt><dd>+7 717 255 00 00, WhatsApp</dd><dt>E-mail</dt><dd>order@agashui.kz</dd><dt>Режим работы</dt><dd>Пн–Сб 10:00–19:00</dd><dt>Реквизиты</dt><dd>ТОО «Ағаш Үй», БИН 150940023456</dd></dl></div>
+  <form onsubmit="return send(this)"><h2 style="margin-bottom:14px">Заявка на замер</h2>
+   <label class="fld">Имя<input name="n" required></label>
+   <label class="fld">Телефон или WhatsApp<input name="p" required inputmode="tel" placeholder="+7 7__ ___ __ __"></label>
+   <label class="fld">Изделие<select name="t"><option>Кухня</option><option>Шкаф-купе</option><option>Гардеробная</option><option>Детская</option><option>Другое</option></select></label>
+   <input type="hidden" name="c">
+   <button class="btn" style="width:100%">Отправить заявку</button>
+   <div class="ok">Заявка принята. Дизайнер свяжется с вами в течение часа.</div>
+  </form>
+ </div>
+</div></section>
+
+<footer><div class="wrap"><div><b>ТОО «Ағаш Үй»</b><br>Корпусная мебель на заказ</div><div>г. Астана, ул. Жансугурова, 8/1<br>+7 717 255 00 00</div><div>Демо-проект, компания вымышленная.<br>Фото: Unsplash</div></div></footer>
+</div>
+
+<div id="orders">
+ <div class="atop"><div class="wrap"><a class="logo" href="#" onclick="go('');return false"><b>АҒАШ ҮЙ</b><small>кабинет производства</small></a><div class="sp"><button class="btn sec" onclick="resetD()">Сбросить демо</button><button class="btn" onclick="go('')">На сайт</button></div></div></div>
+ <div class="wrap" style="padding-bottom:40px">
+  <div class="ak"><div><b id="q1">0</b><small>новые заявки</small></div><div><b id="q2">0</b><small>в производстве</small></div><div><b id="q3">0 ₸</b><small>сумма активных заказов</small></div><div><b id="q4">0</b><small>просрочено</small></div></div>
+  <table class="lt"><thead><tr><th>Заказ</th><th>Клиент</th><th>Изделие</th><th>Этап</th><th>Срок</th><th>Сумма</th><th></th></tr></thead><tbody id="tb"></tbody></table>
+ </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const $=i=>document.getElementById(i);
+const fmt=n=>Math.round(n).toLocaleString('ru-RU').replace(/ |,/g,' ')+' ₸';
+/* gallery */
+const CAT=['Все','Кухни','Шкафы','Гардеробные','Детские'];
+const G=[['Кухня с островом','Кухни','ЖК Highvill · МДФ эмаль, камень','mb_hero','3 450 000'],['Кухня «Олива»','Кухни','ЖК Expo Boulevard · угловая 4,2 м','mb_k1','2 180 000'],['Кухня в белом','Кухни','частный дом · П-образная, остров','mb_k2','2 960 000'],['Кухня «Графит»','Кухни','ЖК Green Quarter · угловая, без ручек','mb_k3','1 940 000'],['Кухня с открытыми полками','Кухни','ЖК Asyl Mura · угловая 3,8 м','mb_k4','1 620 000'],['Встроенный шкаф','Шкафы','спальня · 2,8 м, фасады в эмали','mb_s1','780 000'],['Гардеробная с подсветкой','Гардеробные','частный дом · 7 м², шпон','mb_g1','1 350 000'],['Детская для девочки','Детские','ЖК Highvill · стол, стеллаж, шкаф','mb_d1','860 000']];
+let cat='Все';
+function gal(){$('tabs').innerHTML=CAT.map(c=>`<button class="${c==cat?'on':''}" onclick="cat='${c}';gal()">${c}</button>`).join('');
+ $('gal').innerHTML=G.filter(g=>cat=='Все'||g[1]==cat).map(g=>`<div class="it"><img src="img/${g[3]}.jpg" alt="${g[0]}" loading="lazy"><div class="tx"><b>${g[0]}</b><small>${g[2]}</small><div class="pr">Стоимость<span>${g[4]} ₸</span></div></div></div>`).join('')}
+gal();
+/* configurator */
+const LY=[{k:'i',n:'Прямая',w:[340],lb:['Длина']},{k:'l',n:'Угловая',w:[320,200],lb:['Стена А','Стена Б']},{k:'u',n:'П-образная',w:[220,320,220],lb:['Стена А','Стена Б','Стена В']}];
+const FC=[{n:'ЛДСП Egger, матовые',k:1,c:'#d8c3a3',d:'базовая цена'},{n:'МДФ в эмали',k:1.45,c:'#59693f',d:'+45%'},{n:'Шпон дуба',k:1.9,c:'#a7774a',d:'+90%'}];
+const COL=[['Олива','#59693f'],['Графит','#3f4349'],['Белый','#eceae6'],['Серо-синий','#5d6f83'],['Песочный','#cdb995'],['Дуб','#a7774a']];
+const TP=[{n:'ЛДСП 38 мм, Egger',p:0,d:'входит в базу'},{n:'Компакт-плита 12 мм',p:28000,d:'+28 000 ₸/м'},{n:'Искусственный камень Grandex',p:62000,d:'+62 000 ₸/м'}];
+const HW=[{n:'Boyard, доводчики',k:1,d:'базовая'},{n:'Blum, выдвижные ящики Tandembox',k:1.18,d:'+18%'}];
+let ly=LY[1],lens=ly.w.slice(),fc=FC[1],col=COL[0],tp=TP[2],hw=HW[1];
+$('lay').innerHTML=LY.map((l,i)=>{const p={i:'M4 8h40',l:'M4 6v28M4 6h40',u:'M4 34V6h40v28'}[l.k];return `<button type="button" data-i="${i}"><svg width="48" height="40" viewBox="0 0 48 40"><path d="${p}" fill="none" stroke="currentColor" stroke-width="7"/></svg>${l.n}</button>`}).join('');
+$('lay').querySelectorAll('button').forEach(b=>b.onclick=()=>{ly=LY[b.dataset.i];lens=ly.w.slice();ui();calc()});
+const radio=(id,arr,get,set,ico)=>{$(id).innerHTML=arr.map((o,i)=>`<label><input type="radio" name="${id}" value="${i}" ${get()===o?'checked':''}>${ico?`<i style="background:${o.c}"></i>`:''}<span>${o.n}</span><small>${o.d}</small></label>`).join('');$(id).querySelectorAll('input').forEach(r=>r.onchange=()=>{set(arr[r.value]);calc()})};
+radio('fc',FC,()=>fc,v=>fc=v,1);radio('tp',TP,()=>tp,v=>tp=v);radio('hw',HW,()=>hw,v=>hw=v);
+$('sw').innerHTML=COL.map((c,i)=>`<button type="button" title="${c[0]}" style="background:${c[1]}" data-i="${i}"></button>`).join('');
+$('sw').querySelectorAll('button').forEach(b=>b.onclick=()=>{col=COL[b.dataset.i];ui();calc()});
+$('uh').onchange=calc;
+function ui(){$('lay').querySelectorAll('button').forEach(b=>b.classList.toggle('on',LY[b.dataset.i]===ly));
+ $('sw').querySelectorAll('button').forEach(b=>b.classList.toggle('on',COL[b.dataset.i]===col));
+ $('lens').innerHTML=[0,1,2].map(i=>`<label class="f">${ly.lb[i]||['—','Стена Б','Стена В'][i]}<input type="number" min="100" max="600" step="10" inputmode="numeric" data-i="${i}" ${i<lens.length?`value="${lens[i]}"`:'disabled value=""'}></label>`.replace('<label class="f">',i<lens.length?'<label class="f">':'<label class="f" style="display:none">')).join('');
+ $('lens').querySelectorAll('input:not([disabled])').forEach(e=>e.oninput=()=>{lens[e.dataset.i]=Math.min(600,Math.max(100,+e.value||0));calc()})}
+/* plan drawing: technical style */
+function plan(){const D=60,VW=520,VH=380,pad=56;const tot=ly.k=='i'?[lens[0],D+40]:ly.k=='l'?[lens[0],lens[1]]:[lens[1],Math.max(lens[0],lens[2])];
+ const sc=Math.min((VW-2*pad)/tot[0],(VH-2*pad)/tot[1]);const ox=(VW-tot[0]*sc)/2,oy=pad;const c=col[1],d=D*sc;
+ let s=`<svg viewBox="0 0 ${VW} ${VH}"><defs><pattern id="gp" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#e3e8ee" stroke-width="1"/></pattern></defs><rect width="${VW}" height="${VH}" fill="url(#gp)"/>`;
+ // walls
+ const wl=6;const W=(x,y,w,h)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#5b6672"/>`;
+ const run=(x,y,len,dir)=>{ // dir h or v; modules of ~60cm
+  let out='';const n=Math.max(1,Math.round(len/60)),m=len/n;
+  for(let i=0;i<n;i++){const a=i*m*sc;out+=dir=='h'?`<rect x="${x+a}" y="${y}" width="${m*sc}" height="${d}" fill="${c}" fill-opacity=".85" stroke="#1f2a37" stroke-width="1"/>`:`<rect x="${x}" y="${y+a}" width="${d}" height="${m*sc}" fill="${c}" fill-opacity=".85" stroke="#1f2a37" stroke-width="1"/>`}
+  return out+(dir=='h'?`<rect x="${x}" y="${y+d-4}" width="${len*sc}" height="4" fill="#fff" opacity=".7"/>`:`<rect x="${x+d-4}" y="${y}" width="4" height="${len*sc}" fill="#fff" opacity=".7"/>`)};
+ const dim=(x1,y1,x2,y2,t,off)=>{const h=y1==y2;const X1=h?x1:x1-off,X2=h?x2:x2-off,Y1=h?y1-off:y1,Y2=h?y2-off:y2;const mx=(X1+X2)/2,my=(Y1+Y2)/2;
+  return `<g stroke="#243b5e" stroke-width="1"><line x1="${X1}" y1="${Y1}" x2="${X2}" y2="${Y2}"/>${h?`<line x1="${X1}" y1="${Y1-5}" x2="${X1}" y2="${Y1+5}"/><line x1="${X2}" y1="${Y2-5}" x2="${X2}" y2="${Y2+5}"/>`:`<line x1="${X1-5}" y1="${Y1}" x2="${X1+5}" y2="${Y1}"/><line x1="${X2-5}" y1="${Y2}" x2="${X2+5}" y2="${Y2}"/>`}</g><rect x="${mx-(h?26:9)}" y="${my-(h?9:26)}" width="${h?52:18}" height="${h?18:52}" fill="#f7f9fb"/><text x="${mx}" y="${my+4}" font-size="12" font-family="Open Sans,Arial" font-weight="600" fill="#243b5e" text-anchor="middle" ${h?'':`transform="rotate(-90 ${mx} ${my})"`}>${t} см</text>`};
+ const sink=(x,y)=>`<rect x="${x}" y="${y}" width="${Math.min(50*sc,48)}" height="${d*.6}" rx="3" fill="#fff" stroke="#1f2a37"/><circle cx="${x+Math.min(25*sc,24)}" cy="${y+d*.3}" r="2.5" fill="#1f2a37"/>`;
+ const hob=(x,y)=>{const r=Math.max(3,7*sc);return `<rect x="${x}" y="${y}" width="${Math.max(30,58*sc)}" height="${d*.75}" fill="#2b2e33"/>`+[[.27,.3],[.73,.3],[.27,.72],[.73,.72]].map(p=>`<circle cx="${x+Math.max(30,58*sc)*p[0]}" cy="${y+d*.75*p[1]}" r="${r}" fill="none" stroke="#9aa3ad"/>`).join('')};
+ if(ly.k=='i'){const L=lens[0]*sc;s+=W(ox-wl,oy-wl,L+2*wl,wl)+run(ox,oy,lens[0],'h')+sink(ox+L*.55,oy+d*.2)+hob(ox+L*.18,oy+d*.12)+dim(ox,oy,ox+L,oy,lens[0],18)}
+ if(ly.k=='l'){const A=lens[0]*sc,B=lens[1]*sc;s+=W(ox-wl,oy-wl,A+2*wl,wl)+W(ox-wl,oy,wl,B)+run(ox+d,oy,lens[0]-D,'h')+run(ox,oy,lens[1],'v')+sink(ox+A*.6,oy+d*.2)+hob(ox+d*.12,oy+B*.55)+dim(ox,oy,ox+A,oy,lens[0],18)+dim(ox,oy,ox,oy+B,lens[1],18)}
+ if(ly.k=='u'){const A=lens[0]*sc,B=lens[1]*sc,C=lens[2]*sc;s+=W(ox-wl,oy-wl,B+2*wl,wl)+W(ox-wl,oy,wl,A)+W(ox+B,oy,wl,C)+run(ox+d,oy,lens[1]-2*D,'h')+run(ox,oy,lens[0],'v')+run(ox+B-d,oy,lens[2],'v')+sink(ox+B*.42,oy+d*.2)+hob(ox+d*.12,oy+A*.5)+dim(ox,oy,ox+B,oy,lens[1],18)+dim(ox,oy,ox,oy+A,lens[0],18)+dim(ox+B+30,oy,ox+B+30,oy+C,lens[2],0)}
+ s+=`<g font-size="11" font-family="Open Sans,Arial" fill="#606873"><rect x="12" y="${VH-28}" width="12" height="12" fill="${c}" fill-opacity=".85" stroke="#1f2a37"/><text x="30" y="${VH-18}">нижние модули 600 мм</text><rect x="190" y="${VH-28}" width="12" height="12" fill="#2b2e33"/><text x="208" y="${VH-18}">варочная панель</text><rect x="330" y="${VH-28}" width="12" height="12" fill="#fff" stroke="#1f2a37"/><text x="348" y="${VH-18}">мойка</text></g></svg>`;
+ $('pl').innerHTML=s}
+let L=0,P=0;
+function calc(){const run=ly.k=='i'?lens[0]:ly.k=='l'?lens[0]+lens[1]-60:lens[0]+lens[1]+lens[2]-120;L=run/100;
+ const uk=+$('uh').value==92?1.15:1;
+ const rows=[['Нижние и верхние модули, '+L.toFixed(1)+' пог. м',L*120000*uk*hw.k],['Фасады: '+fc.n+', '+col[0].toLowerCase(),L*90000*fc.k*uk],['Столешница: '+tp.n,(L*38000)+tp.p*L],['Фурнитура '+hw.n.split(',')[0],L*14000*hw.k]];
+ if(ly.k!='i')rows.push(['Угловые модули с поворотными механизмами',(ly.k=='l'?1:2)*85000]);
+ rows.push(['Доставка, сборка, подключение мойки',60000+L*12000]);
+ P=rows.reduce((a,r)=>a+r[1],0);
+ $('et').innerHTML=rows.map(r=>`<tr><td>${r[0]}</td><td>${fmt(r[1])}</td></tr>`).join('');
+ $('sum').textContent=fmt(P);$('days').textContent='Срок изготовления: '+(fc.k>1.5?28:21)+' рабочий день'.replace('28 рабочий день','28 рабочих дней');
+ $('days').textContent='Срок изготовления: '+(fc.k>1.5?'28 рабочих дней':'21 рабочий день');
+ $('pinfo').textContent=ly.n+', '+L.toFixed(1)+' пог. м';plan()}
+ui();calc();
+function pref(){const f=document.querySelector('#cont form');f.t.value='Кухня';f.c.value=ly.n+' '+L.toFixed(1)+' м, '+fc.n+', '+fmt(P)}
+/* orders */
+const KEY='agash-orders-v2';
+const ST=['Заявка','Замер','Проект','Производство','Сборка'];
+const SEED=[{id:'А-318',n:'Динара К.',p:'+7 701 222 40 11',t:'Кухня угловая 4,8 м',s:0,sum:2150000,dl:'—'},{id:'А-317',n:'Алексей М.',p:'+7 705 118 65 20',t:'Шкаф-купе 2,6 м',s:1,sum:590000,dl:'замер 10.12'},{id:'А-312',n:'Жанар Т.',p:'+7 777 900 12 33',t:'Кухня П-образная, эмаль',s:2,sum:2680000,dl:'проект до 08.12',late:1},{id:'А-305',n:'ТОО «Нур Девелопмент»',p:'+7 702 551 08 76',t:'Гардеробные, 12 шт.',s:3,sum:9800000,dl:'отгрузка 20.12'},{id:'А-301',n:'Мадина С.',p:'+7 747 303 44 19',t:'Кухня прямая 3,4 м',s:4,sum:1420000,dl:'сборка 10.12'}];
+let O;try{O=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(!Array.isArray(O))O=SEED.map(x=>({...x}));
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(O))}catch(e){}};
+function orender(){$('tb').innerHTML=O.map(o=>`<tr><td data-l="Заказ"><b>${o.id}</b></td><td data-l="Клиент">${o.n}<br><small style="color:var(--mut)">${o.p}</small></td><td data-l="Изделие">${o.t}</td><td data-l="Этап"><div><div class="prog">${ST.map((s,i)=>`<span class="${i<o.s?'d':i==o.s?'c':''}"></span>`).join('')}</div><div class="stg">${ST[o.s]}</div></div></td><td data-l="Срок"><span class="${o.late?'dl':''}">${o.dl}${o.late?' · просрочено':''}</span></td><td data-l="Сумма"><b>${fmt(o.sum)}</b></td><td data-l="Действие">${o.s<4?`<button class="nx" onclick="mv('${o.id}')">${['Назначить замер','Отправить проект','В производство','На сборку'][o.s]}</button>`:`<button class="nx" onclick="done('${o.id}')">Закрыть заказ</button>`}</td></tr>`).join('')||'<tr><td>Активных заказов нет</td></tr>';
+ $('q1').textContent=O.filter(o=>o.s==0).length;$('q2').textContent=O.filter(o=>o.s==3).length;$('q3').textContent=fmt(O.reduce((a,o)=>a+o.sum,0));$('q4').textContent=O.filter(o=>o.late).length}
+function mv(id){const o=O.find(x=>x.id==id);o.s++;o.late=0;o.dl=['','замер назначен','проект отправлен','готовность через 21 день','сборка назначена'][o.s];save();orender();toast(id+': '+ST[o.s].toLowerCase())}
+function done(id){O=O.filter(x=>x.id!=id);save();orender();toast('Заказ '+id+' закрыт')}
+function resetD(){O=SEED.map(x=>({...x}));save();orender();toast('Демо-данные восстановлены')}
+function send(f){const n='А-'+(319+O.length-5);O.unshift({id:n,n:f.n.value,p:f.p.value,t:f.c.value||f.t.value,s:0,sum:f.c.value?Math.round(P):600000,dl:'—'});save();orender();f.querySelector('.ok').style.display='block';f.reset();setTimeout(()=>f.querySelector('.ok').style.display='none',3000);return false}
+function toast(t){const e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(e._t);e._t=setTimeout(()=>e.style.display='none',2200)}
+function go(h){location.hash=h;route()}
+function route(){const a=location.hash=='#orders';document.body.classList.toggle('adm',a);if(a){orender();scrollTo(0,0)}}
+addEventListener('hashchange',route);route();orender();
+</script>
+</body>
+</html>
